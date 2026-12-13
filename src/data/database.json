@@ -25,8 +25,8 @@
       "role": "customer",
       "customerStatus": "active",
       "createdAt": "2026-12-12T21:49:22.934Z",
-      "passwordHash": "cb445e895dd2e1d7d513347717831cfebaf55d2d1754cc643560c6f14259ce9a4edb6f0ccae3c29b514f83964be0202f26306ea874697e49f52aab88ea04bde4",
-      "passwordSalt": "56656c5465e422d03797b8b6d3b034f3"
+      "passwordHash": "19d1acdf2bea20f2dd370b727bdf57a7df6dbd477f84a07077f666f8bd620545e6d5649554992f94862fe89039168f9a2baef7d84db2500fda98a55a819ee7d1",
+      "passwordSalt": "da1b4635cab86120cbbd6f9326b73968"
     },
     {
       "id": "cust-siti",
@@ -63,8 +63,8 @@
       "emailUpdatedAt": "2026-12-12T21:43:07.844Z",
       "role": "provider",
       "createdAt": "2026-12-12T03:03:24.265Z",
-      "passwordHash": "6a907d58802ec45a40d4fa7fbf5060ce50715f4ed9b51dc13cf2679107f2d55ae41fab831d624244da0f6cf310160a2e250842cfaaa649b216bd61b102f2c25f",
-      "passwordSalt": "9429905017aeb830f1905321b0bb37ba"
+      "passwordHash": "921d3d709ddfacc67d45822fad95da51a9c0e4e16d40242abb4b1feed6890d43389088f5d9c03af7612fd928c92b1f2ed3eb10ea00593cf57220a81c28f9e188",
+      "passwordSalt": "43bc927e1241d197a6761a8be5fc3752"
     },
     {
       "id": "prov-user-tanya",
@@ -77,8 +77,8 @@
       "emailUpdatedAt": "2026-12-12T21:47:45.816Z",
       "role": "provider",
       "createdAt": "2026-12-12T03:03:24.265Z",
-      "passwordHash": "6c50f366674d45d240cec052592247c293af4e4d7ec069fa7248d3356f5b8c50f6c64e5e843689b3b2bb543e4a5463dca3a52fbce3d7558013d72ffdd60f6d42",
-      "passwordSalt": "229ffc43366ea0668f4ad9d23d0358d1"
+      "passwordHash": "98266f825db4b2ae1369ea86a1cba086d384dff8445dfd33898cf0a53b8bfeec456d1d7102cbf6cbc88dbc43462615b74fe47084b94fca05c746e53cf4a24638",
+      "passwordSalt": "c31614f79f52a5e1d7323d8cd53efd78"
     },
     {
       "id": "prov-user-bagas",
@@ -91,8 +91,8 @@
       "emailUpdatedAt": "2026-12-12T21:44:56.711Z",
       "role": "provider",
       "createdAt": "2026-12-12T03:03:24.265Z",
-      "passwordHash": "47adf3d702951316e1f2bfa2ba44c1d48d31834b2af77ee45bc7cac7ebf18745d4b4aa47c58e1cc8e17fde41d0884359605547efb5cca340352d2ddaa1f817ab",
-      "passwordSalt": "eb422cf35ebe9567d3a6683eac6d2d44"
+      "passwordHash": "96d48a284fb1af292e10c8438bf9e355577dd236d53256b8f589e98021bfb41ab9f6f8169935a56a5dff01a96d49eca5b1424cdba447f80fa20702be20e8058e",
+      "passwordSalt": "5857b671a1d8b03b00076659065dd075"
     },
     {
       "id": "prov-user-hendra",
@@ -121,7 +121,36 @@
     "avatarUrl": "/uploads/avatar-8db02571b54d49d7.jpg",
     "createdAt": "2026-12-12T06:32:18.771Z"
   },
-  "sessions": [],
+  "sessions": [
+    {
+      "token": "1671f6ecb0fb4455090cc0531a03c01ea559d33e50a26106ecb0a52ac6b6b2ba",
+      "userId": "usr-877205c3",
+      "role": "customer",
+      "expiresAt": 1799748397132,
+      "createdAt": "2026-12-13T10:06:37.132Z"
+    },
+    {
+      "token": "9c9b49c7df53b3c542a1dd9f3ed19b46a1fbe3aafe419b9eb0b2d850b6f007c8",
+      "userId": "prov-user-regina",
+      "role": "provider",
+      "expiresAt": 1799748397216,
+      "createdAt": "2026-12-13T10:06:37.216Z"
+    },
+    {
+      "token": "a9633fe9432f7322fc1b0928400d5ddd0e0ee40bae29dc303111fb4cb304e077",
+      "userId": "prov-user-bagas",
+      "role": "provider",
+      "expiresAt": 1799748397288,
+      "createdAt": "2026-12-13T10:06:37.288Z"
+    },
+    {
+      "token": "8685aafaa911dfc45c3d632690cf6dc8af20d5530d0a94f1cbb67d766c0a7d99",
+      "userId": "prov-user-tanya",
+      "role": "provider",
+      "expiresAt": 1799748397352,
+      "createdAt": "2026-12-13T10:06:37.352Z"
+    }
+  ],
   "passwordResetChallenges": [],
   "categories": [
     {
@@ -951,6 +980,84 @@
     }
   ],
   "activityLogs": [
+    {
+      "id": "act-ff83fbdb-45a",
+      "actorUserId": "prov-user-tanya",
+      "actorRole": "provider",
+      "actorName": "Tendou Kei",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "prov-user-tanya",
+      "summary": "Tendou Kei (provider) masuk ke akun.",
+      "createdAt": "2026-12-13T10:06:37.353Z"
+    },
+    {
+      "id": "act-a1731d5c-3eb",
+      "actorUserId": "prov-user-bagas",
+      "actorRole": "provider",
+      "actorName": "Arisu",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "prov-user-bagas",
+      "summary": "Arisu (provider) masuk ke akun.",
+      "createdAt": "2026-12-13T10:06:37.288Z"
+    },
+    {
+      "id": "act-602eaa32-7a7",
+      "actorUserId": "prov-user-regina",
+      "actorRole": "provider",
+      "actorName": "Lilith",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "prov-user-regina",
+      "summary": "Lilith (provider) masuk ke akun.",
+      "createdAt": "2026-12-13T10:06:37.217Z"
+    },
+    {
+      "id": "act-4f81794e-579",
+      "actorUserId": "usr-877205c3",
+      "actorRole": "customer",
+      "actorName": "Lilia",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "usr-877205c3",
+      "summary": "Lilia (customer) masuk ke akun.",
+      "createdAt": "2026-12-13T10:06:37.141Z"
+    },
+    {
+      "id": "act-0e0fac0f-efb",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_DB_READY",
+      "entityType": "database",
+      "entityId": "json",
+      "summary": "Server HomeExa terhubung ke JSON Permanen (src/data/database.json).",
+      "metadata": {
+        "dialect": "json",
+        "mode": "JSON Permanen (src/data/database.json)",
+        "externalConnected": false,
+        "sslEnabled": false
+      },
+      "createdAt": "2026-12-13T10:06:34.448Z"
+    },
+    {
+      "id": "act-d5d509a6-71d",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_DB_READY",
+      "entityType": "database",
+      "entityId": "json",
+      "summary": "Server HomeExa terhubung ke JSON Permanen (src/data/database.json).",
+      "metadata": {
+        "dialect": "json",
+        "mode": "JSON Permanen (src/data/database.json)",
+        "externalConnected": false,
+        "sslEnabled": false
+      },
+      "createdAt": "2026-12-13T10:06:10.570Z"
+    },
     {
       "id": "act-b99fe2e3-a14",
       "actorUserId": "system",
