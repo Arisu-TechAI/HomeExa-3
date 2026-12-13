@@ -1,0 +1,1493 @@
+{
+  "version": 2,
+  "users": [
+    {
+      "id": "usr-a82601e8",
+      "username": "sintaa",
+      "name": "Siti Nursinta",
+      "email": "sitinursinta04@gmail.com",
+      "phone": "082252906670",
+      "address": "Perumahan bukit solong durian D1 no 1",
+      "role": "customer",
+      "customerStatus": "active",
+      "createdAt": "2026-12-13T08:42:12.168Z",
+      "passwordHash": "f5cf1e7c31ba2fe26f21919477d87f9a9168b027749fb6bc9a2a7b9e89374e3b7fcde78987e309ab9a0a9189ebad5b5fa32ddeef136e8cf106715d9b7f8acdf3",
+      "passwordSalt": "b02d2ca74eb3a3b118300c6e3efd6366"
+    },
+    {
+      "id": "usr-877205c3",
+      "username": "lilia",
+      "name": "Lilia",
+      "email": "lilia@gmail.com",
+      "phone": "081257101812",
+      "address": "Samarinda Kota",
+      "avatarUrl": "/uploads/avatar-e4267018bb5a40fd.jpg",
+      "role": "customer",
+      "customerStatus": "active",
+      "createdAt": "2026-12-12T21:49:22.934Z",
+      "passwordHash": "cb445e895dd2e1d7d513347717831cfebaf55d2d1754cc643560c6f14259ce9a4edb6f0ccae3c29b514f83964be0202f26306ea874697e49f52aab88ea04bde4",
+      "passwordSalt": "56656c5465e422d03797b8b6d3b034f3"
+    },
+    {
+      "id": "cust-siti",
+      "name": "Siti Rahma",
+      "email": "siti.rahma@homeexa.id",
+      "phone": "081288991122",
+      "address": "Apartemen Pakubuwono View Tower A Lt. 12, Jakarta Selatan",
+      "role": "customer",
+      "customerStatus": "active",
+      "createdAt": "2026-12-12T03:03:24.265Z",
+      "passwordHash": "5d8a2dc6bd76ac24192026188d33921bb6dfd28822091679771aebd805062d59f21ecf7432476fd4acdaf70fc7f185884b587f4841d2452f90dc0d4ebceb8910",
+      "passwordSalt": "3433a09ada041b01a1076ba0dca20e8d"
+    },
+    {
+      "id": "cust-dimas",
+      "name": "Dimas Pratama",
+      "email": "dimas.pratama@homeexa.id",
+      "phone": "081377665544",
+      "address": "Jl. Kemang Timur No. 48, Jakarta Selatan",
+      "role": "customer",
+      "customerStatus": "active",
+      "createdAt": "2026-12-12T03:03:24.265Z",
+      "passwordHash": "4937f790a0fce02a5676ef21879d426180b51e83e20acd9880207a5ed39b4666d79d35ffdcdd5789bfee867cb0a8126a1af4dbcf5c428d9f00b0297a75f92734",
+      "passwordSalt": "82085e171d86970ffa3ea7f6a5139a9a"
+    },
+    {
+      "id": "prov-user-regina",
+      "username": "lilith",
+      "name": "Lilith",
+      "email": "lilith@gmail.com",
+      "phone": "081122334455",
+      "address": "Samarinda Seberang",
+      "avatarUrl": "/uploads/avatar-6f7a6f353c944fd5.jpg",
+      "emailUpdatedAt": "2026-12-12T21:43:07.844Z",
+      "role": "provider",
+      "createdAt": "2026-12-12T03:03:24.265Z",
+      "passwordHash": "6a907d58802ec45a40d4fa7fbf5060ce50715f4ed9b51dc13cf2679107f2d55ae41fab831d624244da0f6cf310160a2e250842cfaaa649b216bd61b102f2c25f",
+      "passwordSalt": "9429905017aeb830f1905321b0bb37ba"
+    },
+    {
+      "id": "prov-user-tanya",
+      "username": "kei",
+      "name": "Tendou Kei",
+      "email": "kei@gmail.com",
+      "phone": "081233445566",
+      "address": "Kivotos | Game Development Department",
+      "avatarUrl": "/uploads/avatar-a7ee11406fae4c29.jpg",
+      "emailUpdatedAt": "2026-12-12T21:47:45.816Z",
+      "role": "provider",
+      "createdAt": "2026-12-12T03:03:24.265Z",
+      "passwordHash": "6c50f366674d45d240cec052592247c293af4e4d7ec069fa7248d3356f5b8c50f6c64e5e843689b3b2bb543e4a5463dca3a52fbce3d7558013d72ffdd60f6d42",
+      "passwordSalt": "229ffc43366ea0668f4ad9d23d0358d1"
+    },
+    {
+      "id": "prov-user-bagas",
+      "username": "arisu",
+      "name": "Arisu",
+      "email": "arisu@gmail.com",
+      "phone": "081566778899",
+      "address": "Kivotos | Game Development Department",
+      "avatarUrl": "/uploads/avatar-232b155e930049ed.jpg",
+      "emailUpdatedAt": "2026-12-12T21:44:56.711Z",
+      "role": "provider",
+      "createdAt": "2026-12-12T03:03:24.265Z",
+      "passwordHash": "47adf3d702951316e1f2bfa2ba44c1d48d31834b2af77ee45bc7cac7ebf18745d4b4aa47c58e1cc8e17fde41d0884359605547efb5cca340352d2ddaa1f817ab",
+      "passwordSalt": "eb422cf35ebe9567d3a6683eac6d2d44"
+    },
+    {
+      "id": "prov-user-hendra",
+      "name": "Hendra Kusuma",
+      "email": "hendra.kusuma@homeexa.id",
+      "phone": "081788990011",
+      "address": "BSD City, Tangerang Selatan",
+      "role": "provider",
+      "createdAt": "2026-12-12T03:03:24.265Z",
+      "passwordHash": "b023c1ffb47c155115bca8f845bca9579bd38042432b80d79f2ca4b5ec4443f286fa3407fd800c6f72d26e77cbd36bfcea524535fe1707038585024dd64cb269",
+      "passwordSalt": "32d808529bc3001d18acfda7b5b48340"
+    }
+  ],
+  "adminCredential": {
+    "email": "admin@homeexa.id",
+    "passwordHash": "fd1335d7d31583a81761b19b2ac0ac432ac3070c94afb4275ff08695dfa20c994e05003d09f969da99673826f9ca1bcb3577d06d5d171f7f8ee18b79fa4679cf",
+    "passwordSalt": "5dc39a1ea4c67f90ae0eed793db0fedd",
+    "claimedAt": "2026-12-12T06:32:18.771Z"
+  },
+  "adminProfile": {
+    "username": "admin",
+    "name": "Atmin | HomeExa",
+    "email": "admin@homeexa.id",
+    "phone": "-",
+    "address": "Kantor Pusat HomeExa",
+    "avatarUrl": "/uploads/avatar-8db02571b54d49d7.jpg",
+    "createdAt": "2026-12-12T06:32:18.771Z"
+  },
+  "sessions": [],
+  "passwordResetChallenges": [],
+  "categories": [
+    {
+      "id": "home-cleaning",
+      "name": "Home Cleaning",
+      "slug": "home-cleaning",
+      "summary": "Perawatan kebersihan menyeluruh untuk ruang tamu, kamar tidur, dapur, dan kamar mandi.",
+      "active": true
+    },
+    {
+      "id": "ac-maintenance",
+      "name": "Service & Maintenance",
+      "slug": "ac-maintenance",
+      "summary": "Servis berkala, cuci AC split, isi freon, dan diagnosa perangkat rumah tangga.",
+      "active": true
+    },
+    {
+      "id": "balcony-garden",
+      "name": "Teras & Luar Ruangan",
+      "slug": "balcony-garden",
+      "summary": "Pembersihan teras, kaca balkon, dan penataan area taman apartemen maupun rumah.",
+      "active": true
+    },
+    {
+      "id": "ironing-laundry",
+      "name": "Laundry",
+      "slug": "ironing-laundry",
+      "summary": "Setrika uap presisi, pelipatan pakaian rapi, dan perawatan tekstil rumah tangga.",
+      "active": true
+    }
+  ],
+  "providers": [
+    {
+      "id": "prov-tanya",
+      "userId": "prov-user-tanya",
+      "displayName": "Tendou Kei",
+      "categoryId": "ironing-laundry",
+      "specialty": "Executive Ironing, Wardrobe & Linen Care",
+      "experienceYears": 4,
+      "hourlyRate": 110000,
+      "serviceArea": "Kivotos",
+      "bio": "Berpengalaman menata lemari pakaian keluarga dan menyetrika tekstil halus dengan standar perhotelan.",
+      "avatarUrl": "/uploads/avatar-a7ee11406fae4c29.jpg",
+      "rating": 4.8,
+      "reviewCount": 98,
+      "available": true,
+      "verificationStatus": "approved",
+      "documentName": "sertifikat_garment_tanya.pdf",
+      "documentType": "application/pdf",
+      "updatedAt": "2026-12-12T21:47:45.816Z"
+    },
+    {
+      "id": "prov-bagas",
+      "userId": "prov-user-bagas",
+      "displayName": "Arisu",
+      "categoryId": "ac-maintenance",
+      "specialty": "Teknisi AC Split & Inverter Bersertifikat",
+      "experienceYears": 6,
+      "hourlyRate": 145000,
+      "serviceArea": "Kivotos",
+      "bio": "Teknisi pendingin udara bersertifikat BNSP untuk perawatan berkala, pencucian unit, dan kalibrasi refrigeran.",
+      "avatarUrl": "/uploads/avatar-232b155e930049ed.jpg",
+      "rating": 4.9,
+      "reviewCount": 186,
+      "available": true,
+      "verificationStatus": "approved",
+      "documentName": "lisensi_teknisi_bagas.pdf",
+      "documentType": "application/pdf",
+      "updatedAt": "2026-12-12T21:44:56.711Z"
+    },
+    {
+      "id": "prov-regina",
+      "userId": "prov-user-regina",
+      "displayName": "Lilith",
+      "categoryId": "home-cleaning",
+      "specialty": "Deep Home Cleaning",
+      "experienceYears": 5,
+      "hourlyRate": 50000,
+      "serviceArea": "Samarinda Seberang",
+      "bio": "Spesialis perawatan kebersihan interior apartemen dan hunian modern dengan peralatan ramah lingkungan bersertifikat.",
+      "avatarUrl": "/uploads/avatar-6f7a6f353c944fd5.jpg",
+      "rating": 5,
+      "reviewCount": 142,
+      "available": true,
+      "verificationStatus": "approved",
+      "documentName": "sertifikat_kebersihan_regina.pdf",
+      "documentType": "application/pdf",
+      "updatedAt": "2026-12-12T21:43:07.844Z"
+    },
+    {
+      "id": "prov-hendra",
+      "userId": "prov-user-hendra",
+      "displayName": "Hendra Kusuma",
+      "categoryId": "balcony-garden",
+      "specialty": "Balcony, Glass & Outdoor Detailing",
+      "experienceYears": 3,
+      "hourlyRate": 135000,
+      "serviceArea": "Jakarta Barat & Tangerang Selatan",
+      "bio": "Menangani pembersihan kaca balkon, dek kayu, dan perawatan tanaman hias area outdoor apartemen.",
+      "avatarUrl": "/src/assets/images/service_balcony_cleaning_1796803095807.jpg",
+      "rating": 4.7,
+      "reviewCount": 41,
+      "available": true,
+      "verificationStatus": "pending_verification",
+      "documentName": "ktp_dan_sertifikat_hendra.jpg",
+      "documentType": "image/jpeg",
+      "updatedAt": "2026-12-12T03:03:24.265Z"
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-home-cleaning",
+      "categoryId": "home-cleaning",
+      "providerId": "prov-regina",
+      "location": "Samarinda Seberang",
+      "name": "Signature Home Cleaning",
+      "price": 120000,
+      "unit": "jam",
+      "durationHours": 2,
+      "rating": 4.9,
+      "reviewCount": 18,
+      "description": "Pembersihan menyeluruh ruang keluarga, kamar tidur, kaca jendela, dan sanitasi permukaan sentuh dengan peralatan ramah lingkungan.",
+      "image": "/assets/aistudio/Gambar_1_090f4dfa.jpeg",
+      "active": true,
+      "addOns": [
+        {
+          "id": "addon-balcony",
+          "name": "Balcony Cleaning",
+          "price": 65000
+        },
+        {
+          "id": "addon-fridge",
+          "name": "Inside Fridge & Oven",
+          "price": 55000
+        },
+        {
+          "id": "addon-ironing",
+          "name": "Ironing & Folding (1 Jam)",
+          "price": 60000
+        }
+      ]
+    },
+    {
+      "id": "srv-ac-maintenance",
+      "categoryId": "ac-maintenance",
+      "providerId": "prov-bagas",
+      "location": "Kivotos",
+      "name": "Precision AC Maintenance",
+      "price": 145000,
+      "unit": "unit",
+      "durationHours": 1,
+      "rating": 4.8,
+      "reviewCount": 15,
+      "description": "Pencucian unit indoor dan outdoor bertekanan terukur, pengecekan tekanan refrigeran, dan sterilisasi filter udara.",
+      "image": "/assets/aistudio/gambar_2_8c3bc53d.jpeg",
+      "active": true,
+      "addOns": [
+        {
+          "id": "addon-freon",
+          "name": "Top-Up Refrigerant R32",
+          "price": 95000
+        },
+        {
+          "id": "addon-drain",
+          "name": "Pembersihan Pipa Pembuangan",
+          "price": 45000
+        }
+      ]
+    },
+    {
+      "id": "srv-balcony-care",
+      "categoryId": "balcony-garden",
+      "providerId": "prov-hendra",
+      "location": "Jakarta Barat & Tangerang Selatan",
+      "name": "Balcony & Glass Detailing",
+      "price": 135000,
+      "unit": "jam",
+      "durationHours": 2,
+      "rating": 4.9,
+      "reviewCount": 12,
+      "description": "Pembersihan kaca geser, lantai dek kayu atau keramik balkon, serta perapian area tanaman hias agar kembali asri.",
+      "image": "/assets/aistudio/gambar_6_ed9639c9.jpeg",
+      "active": true,
+      "addOns": [
+        {
+          "id": "addon-plant-care",
+          "name": "Nutrisi & Pemangkasan Tanaman",
+          "price": 50000
+        },
+        {
+          "id": "addon-glass-coat",
+          "name": "Anti-Rain Glass Coating",
+          "price": 70000
+        }
+      ]
+    },
+    {
+      "id": "srv-ironing-folding",
+      "categoryId": "ironing-laundry",
+      "providerId": "prov-tanya",
+      "location": "Kivotos",
+      "name": "Executive Ironing & Folding",
+      "price": 110000,
+      "unit": "jam",
+      "durationHours": 2,
+      "rating": 4.8,
+      "reviewCount": 14,
+      "description": "Layanan setrika uap di rumah untuk kemeja kerja, linen, dan pakaian keluarga dengan teknik pelipatan standar hotel.",
+      "image": "/assets/aistudio/gambar_3_e825938a.jpeg",
+      "active": true,
+      "addOns": [
+        {
+          "id": "addon-wardrobe",
+          "name": "Penataan Lemari Pakaian",
+          "price": 60000
+        },
+        {
+          "id": "addon-steam-curtain",
+          "name": "Steaming Tirai Ruang Tamu",
+          "price": 85000
+        }
+      ]
+    },
+    {
+      "id": "srv-cb7f2271",
+      "categoryId": "ac-maintenance",
+      "providerId": "prov-bagas",
+      "location": "Kivotos",
+      "name": "Service PC",
+      "price": 130000,
+      "unit": "unit",
+      "durationHours": 2,
+      "rating": 4.9,
+      "reviewCount": 0,
+      "description": "Service / Maintenance PC (Repasta / Cleaning / Install Ulang)",
+      "image": "/uploads/service_image-e9500c5a87fd43a8.jpg",
+      "active": true,
+      "addOns": []
+    },
+    {
+      "id": "srv-c4f9ea45",
+      "categoryId": "ironing-laundry",
+      "providerId": "prov-tanya",
+      "location": "Kivotos",
+      "name": "Laundry Cantik",
+      "price": 25000,
+      "unit": "paket",
+      "durationHours": 2,
+      "rating": 4.8,
+      "reviewCount": 0,
+      "description": "Laundry 25k/2kg",
+      "image": "/uploads/service_image-8336036898224488.jpg",
+      "active": true,
+      "addOns": []
+    },
+    {
+      "id": "srv-7dfce0e2",
+      "categoryId": "balcony-garden",
+      "location": "Kivotos",
+      "name": "IRT Harian",
+      "price": 25000,
+      "unit": "jam",
+      "durationHours": 2,
+      "rating": 5,
+      "reviewCount": 0,
+      "description": "Jasa Pembantu IRT Meliputi Memasak Sarapan & Makan Siang, Sapu Halaman, & Baby Sitter",
+      "image": "/uploads/service_image-08ef5b88e5a44af3.jpg",
+      "active": true,
+      "addOns": []
+    }
+  ],
+  "orders": [
+    {
+      "id": "HX-2026-7106",
+      "customerId": "usr-a82601e8",
+      "customerName": "Siti Nursinta",
+      "customerPhone": "082252906670",
+      "providerId": "prov-regina",
+      "providerName": "Lilith",
+      "serviceId": "srv-home-cleaning",
+      "serviceName": "Signature Home Cleaning",
+      "categoryId": "home-cleaning",
+      "bookingDate": "2026-12-14",
+      "timePeriod": "Morning",
+      "timeSlot": "08:00 am",
+      "hours": 1,
+      "address": "Perumahan bukit solong durian D1 no 1",
+      "notes": "",
+      "selectedAddOns": [
+        {
+          "id": "addon-ironing",
+          "name": "Ironing & Folding (1 Jam)",
+          "price": 60000
+        }
+      ],
+      "baseSubtotal": 120000,
+      "addOnsSubtotal": 60000,
+      "platformFee": 9000,
+      "totalAmount": 189000,
+      "paymentMethod": "QRIS Instan",
+      "status": "completed",
+      "completionProofUrl": "/uploads/completion_proof-43159fd172a54993.jpg",
+      "completionNote": "Pengerjaan Signature Home Cleaning oleh Lilith telah selesai.",
+      "completedAt": "2026-12-13T08:56:35.510Z",
+      "createdAt": "2026-12-13T08:51:09.273Z",
+      "updatedAt": "2026-12-13T08:56:35.510Z"
+    },
+    {
+      "id": "HX-2026-4709",
+      "customerId": "usr-877205c3",
+      "customerName": "Lilia",
+      "customerPhone": "081257101812",
+      "providerId": "prov-bagas",
+      "providerName": "Arisu",
+      "serviceId": "srv-ac-maintenance",
+      "serviceName": "Precision AC Maintenance",
+      "categoryId": "ac-maintenance",
+      "bookingDate": "2026-12-15",
+      "timePeriod": "Morning",
+      "timeSlot": "09:00 am",
+      "hours": 1,
+      "address": "Samarinda Kota",
+      "notes": "",
+      "selectedAddOns": [],
+      "baseSubtotal": 145000,
+      "addOnsSubtotal": 0,
+      "platformFee": 7250,
+      "totalAmount": 152250,
+      "paymentMethod": "QRIS Instan",
+      "status": "waiting_provider",
+      "createdAt": "2026-12-12T21:50:25.670Z",
+      "updatedAt": "2026-12-12T21:50:27.640Z"
+    },
+    {
+      "id": "HX-2026-4695",
+      "customerId": "usr-877205c3",
+      "customerName": "Lilia",
+      "customerPhone": "081257101812",
+      "providerId": "prov-regina",
+      "providerName": "Lilith",
+      "serviceId": "srv-home-cleaning",
+      "serviceName": "Signature Home Cleaning",
+      "categoryId": "home-cleaning",
+      "bookingDate": "2026-12-13",
+      "timePeriod": "Morning",
+      "timeSlot": "09:00 am",
+      "hours": 2,
+      "address": "Samarinda Kota",
+      "notes": "Bersih bersih kinclong dapat bonus :D",
+      "selectedAddOns": [],
+      "baseSubtotal": 240000,
+      "addOnsSubtotal": 0,
+      "platformFee": 12000,
+      "totalAmount": 252000,
+      "paymentMethod": "QRIS Instan",
+      "status": "waiting_provider",
+      "createdAt": "2026-12-12T21:50:00.243Z",
+      "updatedAt": "2026-12-12T21:50:01.884Z"
+    },
+    {
+      "id": "HX-2026-9559",
+      "customerId": "cust-siti",
+      "customerName": "Siti Rahma",
+      "customerPhone": "081288991122",
+      "providerId": "prov-regina",
+      "providerName": "Lilia",
+      "serviceId": "srv-home-cleaning",
+      "serviceName": "Signature Home Cleaning",
+      "categoryId": "home-cleaning",
+      "bookingDate": "2026-12-13",
+      "timePeriod": "Morning",
+      "timeSlot": "08:00 am",
+      "hours": 2,
+      "address": "Jl. MH Thamrin No.1, Menteng, Kec. Menteng, Kota Jakarta Pusat, Daerah Khusus Ibukota Jakarta 10310",
+      "locationCoords": {
+        "lat": -6.194571,
+        "lng": 106.819969
+      },
+      "notes": "Fokus area ruang tamu dan kaca balkon",
+      "selectedAddOns": [],
+      "baseSubtotal": 240000,
+      "addOnsSubtotal": 0,
+      "platformFee": 12000,
+      "totalAmount": 252000,
+      "paymentMethod": "QRIS Instan",
+      "status": "pending_payment",
+      "createdAt": "2026-12-12T09:03:44.392Z",
+      "updatedAt": "2026-12-12T09:03:44.392Z"
+    },
+    {
+      "id": "HX-2026-7522",
+      "customerId": "cust-siti",
+      "customerName": "Siti Rahma",
+      "customerPhone": "081288991122",
+      "providerId": "prov-bagas",
+      "providerName": "Bagas Santoso",
+      "serviceId": "srv-ac-maintenance",
+      "serviceName": "Precision AC Maintenance",
+      "categoryId": "ac-maintenance",
+      "bookingDate": "2026-12-13",
+      "timePeriod": "Morning",
+      "timeSlot": "08:00 am",
+      "hours": 1,
+      "address": "Apartemen Pakubuwono View Tower A Lt. 12, Jakarta Selatan",
+      "notes": "",
+      "selectedAddOns": [],
+      "baseSubtotal": 145000,
+      "addOnsSubtotal": 0,
+      "platformFee": 7250,
+      "totalAmount": 152250,
+      "paymentMethod": "QRIS Instan",
+      "status": "waiting_provider",
+      "createdAt": "2026-12-12T06:20:55.797Z",
+      "updatedAt": "2026-12-12T06:21:02.766Z"
+    },
+    {
+      "id": "HX-2026-1041",
+      "customerId": "cust-siti",
+      "customerName": "Siti Rahma",
+      "customerPhone": "081288991122",
+      "providerId": "prov-regina",
+      "providerName": "Regina Putri",
+      "serviceId": "srv-home-cleaning",
+      "serviceName": "Signature Home Cleaning",
+      "categoryId": "home-cleaning",
+      "bookingDate": "2026-12-10",
+      "timePeriod": "Morning",
+      "timeSlot": "08:00 am",
+      "hours": 2,
+      "address": "Apartemen Pakubuwono View Tower A Lt. 12, Jakarta Selatan",
+      "notes": "Fokus ruang keluarga dan balkon depan.",
+      "selectedAddOns": [
+        {
+          "id": "addon-balcony",
+          "name": "Balcony Cleaning",
+          "price": 65000
+        }
+      ],
+      "baseSubtotal": 240000,
+      "addOnsSubtotal": 65000,
+      "platformFee": 15250,
+      "totalAmount": 320250,
+      "paymentMethod": "QRIS Instan",
+      "status": "completed",
+      "completionProofUrl": "/assets/aistudio/Gambar_1_090f4dfa.jpeg",
+      "completionNote": "Area ruang keluarga, kaca jendela, dan balkon selesai dibersihkan menyeluruh.",
+      "completedAt": "2026-12-12T03:03:24.265Z",
+      "ratingGiven": 5,
+      "reviewComment": "Pengerjaan sangat rapi, bersih menyeluruh, dan datang tepat waktu.",
+      "createdAt": "2026-12-12T03:03:24.265Z",
+      "updatedAt": "2026-12-12T03:03:24.265Z"
+    },
+    {
+      "id": "HX-2026-1042",
+      "customerId": "cust-dimas",
+      "customerName": "Dimas Pratama",
+      "customerPhone": "081377665544",
+      "providerId": "prov-regina",
+      "providerName": "Regina Putri",
+      "serviceId": "srv-home-cleaning",
+      "serviceName": "Signature Home Cleaning",
+      "categoryId": "home-cleaning",
+      "bookingDate": "2026-12-12",
+      "timePeriod": "Morning",
+      "timeSlot": "09:00 am",
+      "hours": 2,
+      "address": "Jl. Kemang Timur No. 48, Jakarta Selatan",
+      "notes": "Mohon bawa cairan pembersih kayu netral.",
+      "selectedAddOns": [],
+      "baseSubtotal": 240000,
+      "addOnsSubtotal": 0,
+      "platformFee": 12000,
+      "totalAmount": 252000,
+      "paymentMethod": "Virtual Account BCA",
+      "status": "waiting_provider",
+      "createdAt": "2026-12-12T03:03:24.265Z",
+      "updatedAt": "2026-12-12T03:03:24.265Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-52253d97",
+      "userId": "usr-a82601e8",
+      "title": "Layanan Selesai",
+      "message": "Pesanan HX-2026-7106 telah selesai beserta dokumentasi hasil kerja. Silakan berikan penilaian untuk Lilith.",
+      "type": "success",
+      "read": false,
+      "createdAt": "2026-12-13T08:56:35.510Z"
+    },
+    {
+      "id": "notif-a8caa47c",
+      "userId": "usr-a82601e8",
+      "title": "Layanan Sedang Dikerjakan",
+      "message": "Lilith sedang mengerjakan pesanan HX-2026-7106.",
+      "type": "info",
+      "read": false,
+      "createdAt": "2026-12-13T08:55:30.398Z"
+    },
+    {
+      "id": "notif-9326cd0a",
+      "userId": "usr-a82601e8",
+      "title": "Pesanan Diterima Provider",
+      "message": "Lilith telah menerima pesanan HX-2026-7106 dan siap hadir sesuai jadwal.",
+      "type": "success",
+      "read": false,
+      "createdAt": "2026-12-13T08:54:32.527Z"
+    },
+    {
+      "id": "notif-b60e5063",
+      "userId": "prov-user-regina",
+      "title": "Pesanan Baru Masuk",
+      "message": "Siti Nursinta memesan Signature Home Cleaning (2026-12-14, 08:00 am).",
+      "type": "info",
+      "read": false,
+      "createdAt": "2026-12-13T08:51:16.759Z"
+    },
+    {
+      "id": "notif-13ec1184",
+      "userId": "usr-a82601e8",
+      "title": "Pembayaran Berhasil",
+      "message": "Pesanan HX-2026-7106 telah dibuat dan diteruskan ke Lilith.",
+      "type": "success",
+      "read": false,
+      "createdAt": "2026-12-13T08:51:16.759Z"
+    },
+    {
+      "id": "notif-45c94ace",
+      "userId": "prov-user-bagas",
+      "title": "Pesanan Baru Masuk",
+      "message": "Lilia memesan Precision AC Maintenance (2026-12-15, 09:00 am).",
+      "type": "info",
+      "read": false,
+      "createdAt": "2026-12-12T21:50:27.641Z"
+    },
+    {
+      "id": "notif-a09c3ecc",
+      "userId": "usr-877205c3",
+      "title": "Pembayaran Berhasil",
+      "message": "Pesanan HX-2026-4709 telah dibuat dan diteruskan ke Arisu.",
+      "type": "success",
+      "read": false,
+      "createdAt": "2026-12-12T21:50:27.641Z"
+    },
+    {
+      "id": "notif-c6980e25",
+      "userId": "prov-user-regina",
+      "title": "Pesanan Baru Masuk",
+      "message": "Lilia memesan Signature Home Cleaning (2026-12-13, 09:00 am).",
+      "type": "info",
+      "read": false,
+      "createdAt": "2026-12-12T21:50:01.886Z"
+    },
+    {
+      "id": "notif-4266d444",
+      "userId": "usr-877205c3",
+      "title": "Pembayaran Berhasil",
+      "message": "Pesanan HX-2026-4695 telah dibuat dan diteruskan ke Lilith.",
+      "type": "success",
+      "read": false,
+      "createdAt": "2026-12-12T21:50:01.886Z"
+    },
+    {
+      "id": "notif-784a2e1f",
+      "userId": "cust-siti",
+      "title": "Pembayaran Berhasil",
+      "message": "Pesanan HX-2026-7522 telah dibuat dan diteruskan ke Bagas Santoso.",
+      "type": "success",
+      "read": false,
+      "createdAt": "2026-12-12T06:21:02.767Z"
+    },
+    {
+      "id": "notif-9656c61a",
+      "userId": "prov-user-bagas",
+      "title": "Pesanan Baru Masuk",
+      "message": "Siti Rahma memesan Precision AC Maintenance (2026-12-13, 08:00 am).",
+      "type": "info",
+      "read": false,
+      "createdAt": "2026-12-12T06:21:02.766Z"
+    },
+    {
+      "id": "notif-1",
+      "userId": "prov-user-regina",
+      "title": "Pesanan Baru Masuk",
+      "message": "Dimas Pratama memesan Signature Home Cleaning untuk 2026-12-12 pukul 09:00 am.",
+      "type": "info",
+      "read": false,
+      "createdAt": "2026-12-12T03:03:24.265Z"
+    }
+  ],
+  "providerChats": [],
+  "galleryItems": [
+    {
+      "id": "gal-doc-HX-2026-7106-1797152195510",
+      "title": "Signature Home Cleaning · Lilith",
+      "category": "Home Cleaning",
+      "categoryId": "home-cleaning",
+      "caption": "Pengerjaan Signature Home Cleaning oleh Lilith telah selesai.",
+      "image": "/uploads/completion_proof-43159fd172a54993.jpg",
+      "providerName": "Lilith",
+      "serviceName": "Signature Home Cleaning",
+      "createdAt": "2026-12-13T08:56:35.510Z",
+      "isWorkDocumentation": true
+    },
+    {
+      "id": "gal-ad00cb2f",
+      "title": "Jasa Amalan Pengusir Karbit",
+      "category": "Service & Maintenance",
+      "categoryId": "ac-maintenance",
+      "caption": "Anda Punya Teman Karbit? Selalu klaim setiap waifu yang baru rilis? Amalkan bacaan ini",
+      "image": "/uploads/gallery-f0dad2f65ad244b2.jpg",
+      "createdAt": "2026-12-13T08:43:58.691Z",
+      "isWorkDocumentation": true
+    },
+    {
+      "id": "gal-541e317d",
+      "title": "Jasa Setup Room PC",
+      "category": "Service & Maintenance",
+      "categoryId": "ac-maintenance",
+      "caption": "Jasa setup ruangan PC anda menjadi setup idaman",
+      "image": "/uploads/gallery-c859ddba0f144c8a.jpg",
+      "createdAt": "2026-12-13T08:33:36.029Z",
+      "isWorkDocumentation": true
+    },
+    {
+      "id": "gal-doc-HX-2026-1041",
+      "title": "Signature Home Cleaning · Regina Putri",
+      "category": "Home Cleaning",
+      "categoryId": "home-cleaning",
+      "caption": "Area ruang keluarga, kaca jendela, dan balkon selesai dibersihkan menyeluruh.",
+      "image": "/assets/aistudio/Gambar_1_090f4dfa.jpeg",
+      "providerName": "Regina Putri",
+      "serviceName": "Signature Home Cleaning",
+      "createdAt": "2026-12-12T03:03:24.265Z",
+      "isWorkDocumentation": true
+    },
+    {
+      "id": "gal-2",
+      "title": "Climate System Calibration",
+      "category": "Service & Maintenance",
+      "caption": "Teknisi bersertifikat memeriksa suhu keluaran dan kebersihan evaporator AC hunian modern.",
+      "image": "/assets/aistudio/gambar_2_8c3bc53d.jpeg",
+      "createdAt": "2026-12-12T18:39:00.703Z",
+      "isWorkDocumentation": false
+    },
+    {
+      "id": "gal-3",
+      "title": "Terrace & Glass Restoration",
+      "category": "Teras & Luar Ruangan",
+      "caption": "Area balkon bebas debu dengan kaca geser jernih dan tata tanaman yang tertata rapi.",
+      "image": "/assets/aistudio/gambar_6_ed9639c9.jpeg",
+      "createdAt": "2026-12-12T18:39:00.703Z",
+      "isWorkDocumentation": false
+    },
+    {
+      "id": "gal-4",
+      "title": "Garment Steam & Fold",
+      "category": "Laundry",
+      "caption": "Pakaian kerja dan handuk keluarga tersusun rapi menggunakan teknik setrika uap aman serat.",
+      "image": "/assets/aistudio/gambar_3_e825938a.jpeg",
+      "createdAt": "2026-12-12T18:39:00.703Z",
+      "isWorkDocumentation": false
+    },
+    {
+      "id": "gal-1",
+      "title": "Living Space Sanitization",
+      "category": "Home Cleaning",
+      "caption": "Pembersihan detail meja kayu, sofa, dan jendela panoramik dengan standar higienis tinggi.",
+      "image": "/assets/aistudio/Gambar_1_090f4dfa.jpeg",
+      "createdAt": "2026-12-12T18:39:00.702Z",
+      "isWorkDocumentation": false
+    }
+  ],
+  "mediaFilesMetadata": [
+    {
+      "id": "file-43159fd172a54993",
+      "ownerUserId": "prov-user-regina",
+      "purpose": "completion_proof",
+      "accessScope": "public",
+      "originalName": "completion_proof-43159fd172a54993.jpg",
+      "storageFilename": "completion_proof-43159fd172a54993.jpg",
+      "url": "/uploads/completion_proof-43159fd172a54993.jpg",
+      "mimeType": "image/jpeg",
+      "originalBytes": 116840,
+      "storedBytes": 116840,
+      "compression": "disk",
+      "createdAt": "2026-12-13T08:56:35.509Z"
+    },
+    {
+      "id": "file-f0dad2f65ad244b2",
+      "ownerUserId": "admin-root",
+      "purpose": "gallery",
+      "accessScope": "public",
+      "originalName": "gallery-f0dad2f65ad244b2.jpg",
+      "storageFilename": "gallery-f0dad2f65ad244b2.jpg",
+      "url": "/uploads/gallery-f0dad2f65ad244b2.jpg",
+      "mimeType": "image/jpeg",
+      "originalBytes": 70275,
+      "storedBytes": 70275,
+      "compression": "disk",
+      "createdAt": "2026-12-13T08:43:58.690Z"
+    },
+    {
+      "id": "file-08ef5b88e5a44af3",
+      "ownerUserId": "admin-root",
+      "purpose": "service_image",
+      "accessScope": "public",
+      "originalName": "service_image-08ef5b88e5a44af3.jpg",
+      "storageFilename": "service_image-08ef5b88e5a44af3.jpg",
+      "url": "/uploads/service_image-08ef5b88e5a44af3.jpg",
+      "mimeType": "image/jpeg",
+      "originalBytes": 176087,
+      "storedBytes": 176087,
+      "compression": "disk",
+      "createdAt": "2026-12-13T08:39:55.656Z"
+    },
+    {
+      "id": "file-c859ddba0f144c8a",
+      "ownerUserId": "admin-root",
+      "purpose": "gallery",
+      "accessScope": "public",
+      "originalName": "gallery-c859ddba0f144c8a.jpg",
+      "storageFilename": "gallery-c859ddba0f144c8a.jpg",
+      "url": "/uploads/gallery-c859ddba0f144c8a.jpg",
+      "mimeType": "image/jpeg",
+      "originalBytes": 239894,
+      "storedBytes": 239894,
+      "compression": "disk",
+      "createdAt": "2026-12-13T08:33:36.027Z"
+    },
+    {
+      "id": "file-e4267018bb5a40fd",
+      "ownerUserId": "usr-877205c3",
+      "purpose": "avatar",
+      "accessScope": "public",
+      "originalName": "avatar-e4267018bb5a40fd.jpg",
+      "storageFilename": "avatar-e4267018bb5a40fd.jpg",
+      "url": "/uploads/avatar-e4267018bb5a40fd.jpg",
+      "mimeType": "image/jpeg",
+      "originalBytes": 201437,
+      "storedBytes": 201437,
+      "compression": "disk",
+      "createdAt": "2026-12-12T21:49:42.724Z"
+    },
+    {
+      "id": "file-8336036898224488",
+      "ownerUserId": "prov-user-tanya",
+      "purpose": "service_image",
+      "accessScope": "public",
+      "originalName": "service_image-8336036898224488.jpg",
+      "storageFilename": "service_image-8336036898224488.jpg",
+      "url": "/uploads/service_image-8336036898224488.jpg",
+      "mimeType": "image/jpeg",
+      "originalBytes": 20271,
+      "storedBytes": 20271,
+      "compression": "disk",
+      "createdAt": "2026-12-12T21:48:27.984Z"
+    },
+    {
+      "id": "file-a7ee11406fae4c29",
+      "ownerUserId": "prov-user-tanya",
+      "purpose": "avatar",
+      "accessScope": "public",
+      "originalName": "avatar-a7ee11406fae4c29.jpg",
+      "storageFilename": "avatar-a7ee11406fae4c29.jpg",
+      "url": "/uploads/avatar-a7ee11406fae4c29.jpg",
+      "mimeType": "image/jpeg",
+      "originalBytes": 57143,
+      "storedBytes": 57143,
+      "compression": "disk",
+      "createdAt": "2026-12-12T21:47:45.815Z"
+    },
+    {
+      "id": "file-e9500c5a87fd43a8",
+      "ownerUserId": "prov-user-bagas",
+      "purpose": "service_image",
+      "accessScope": "public",
+      "originalName": "service_image-e9500c5a87fd43a8.jpg",
+      "storageFilename": "service_image-e9500c5a87fd43a8.jpg",
+      "url": "/uploads/service_image-e9500c5a87fd43a8.jpg",
+      "mimeType": "image/jpeg",
+      "originalBytes": 79875,
+      "storedBytes": 79875,
+      "compression": "disk",
+      "createdAt": "2026-12-12T21:46:00.978Z"
+    },
+    {
+      "id": "file-232b155e930049ed",
+      "ownerUserId": "prov-user-bagas",
+      "purpose": "avatar",
+      "accessScope": "public",
+      "originalName": "avatar-232b155e930049ed.jpg",
+      "storageFilename": "avatar-232b155e930049ed.jpg",
+      "url": "/uploads/avatar-232b155e930049ed.jpg",
+      "mimeType": "image/jpeg",
+      "originalBytes": 108548,
+      "storedBytes": 108548,
+      "compression": "disk",
+      "createdAt": "2026-12-12T21:44:56.709Z"
+    },
+    {
+      "id": "file-6f7a6f353c944fd5",
+      "ownerUserId": "prov-user-regina",
+      "purpose": "avatar",
+      "accessScope": "public",
+      "originalName": "avatar-6f7a6f353c944fd5.jpg",
+      "storageFilename": "avatar-6f7a6f353c944fd5.jpg",
+      "url": "/uploads/avatar-6f7a6f353c944fd5.jpg",
+      "mimeType": "image/jpeg",
+      "originalBytes": 210382,
+      "storedBytes": 210382,
+      "compression": "disk",
+      "createdAt": "2026-12-12T21:43:07.842Z"
+    },
+    {
+      "id": "file-8db02571b54d49d7",
+      "ownerUserId": "admin-root",
+      "purpose": "avatar",
+      "accessScope": "public",
+      "originalName": "avatar-8db02571b54d49d7.jpg",
+      "storageFilename": "avatar-8db02571b54d49d7.jpg",
+      "url": "/uploads/avatar-8db02571b54d49d7.jpg",
+      "mimeType": "image/jpeg",
+      "originalBytes": 186140,
+      "storedBytes": 186140,
+      "compression": "disk",
+      "createdAt": "2026-12-12T21:41:40.545Z"
+    }
+  ],
+  "activityLogs": [
+    {
+      "id": "act-b99fe2e3-a14",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_DB_READY",
+      "entityType": "database",
+      "entityId": "json",
+      "summary": "Server HomeExa terhubung ke JSON Permanen (src/data/database.json).",
+      "metadata": {
+        "dialect": "json",
+        "mode": "JSON Permanen (src/data/database.json)",
+        "externalConnected": false,
+        "sslEnabled": false
+      },
+      "createdAt": "2026-12-13T09:54:51.713Z"
+    },
+    {
+      "id": "act-d25e637f-d5d",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_DB_READY",
+      "entityType": "database",
+      "entityId": "json",
+      "summary": "Server HomeExa terhubung ke JSON Permanen (src/data/database.json).",
+      "metadata": {
+        "dialect": "json",
+        "mode": "JSON Permanen (src/data/database.json)",
+        "externalConnected": false,
+        "sslEnabled": false
+      },
+      "createdAt": "2026-12-13T09:53:32.660Z"
+    },
+    {
+      "id": "act-2fa81221-00f",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_DB_READY",
+      "entityType": "database",
+      "entityId": "json",
+      "summary": "Server HomeExa terhubung ke JSON Permanen (src/data/database.json).",
+      "metadata": {
+        "dialect": "json",
+        "mode": "JSON Permanen (src/data/database.json)",
+        "externalConnected": false,
+        "sslEnabled": false
+      },
+      "createdAt": "2026-12-13T09:42:33.828Z"
+    },
+    {
+      "id": "act-21b46e7e-e05",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_DB_READY",
+      "entityType": "database",
+      "entityId": "json",
+      "summary": "Server HomeExa terhubung ke JSON Permanen (src/data/database.json).",
+      "metadata": {
+        "dialect": "json",
+        "mode": "JSON Permanen (src/data/database.json)",
+        "externalConnected": false,
+        "sslEnabled": false
+      },
+      "createdAt": "2026-12-13T09:38:59.667Z"
+    },
+    {
+      "id": "act-4eeb72f8-173",
+      "actorUserId": "usr-a82601e8",
+      "actorRole": "customer",
+      "actorName": "Siti Nursinta",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "usr-a82601e8",
+      "summary": "Siti Nursinta (customer) masuk ke akun.",
+      "createdAt": "2026-12-13T08:58:04.996Z"
+    },
+    {
+      "id": "act-be7957e9-393",
+      "actorUserId": "admin-root",
+      "actorRole": "admin",
+      "actorName": "Atmin | HomeExa",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "admin-root",
+      "summary": "Atmin | HomeExa masuk ke Dashboard Admin.",
+      "createdAt": "2026-12-13T08:57:58.845Z"
+    },
+    {
+      "id": "act-f484c637-cd2",
+      "actorUserId": "usr-877205c3",
+      "actorRole": "customer",
+      "actorName": "Lilia",
+      "action": "AUTH_LOGOUT",
+      "entityType": "session",
+      "entityId": "usr-877205c3",
+      "summary": "Lilia keluar dari sesi.",
+      "createdAt": "2026-12-13T08:57:48.871Z"
+    },
+    {
+      "id": "act-8f491bd6-b22",
+      "actorUserId": "prov-user-regina",
+      "actorRole": "provider",
+      "actorName": "Lilith",
+      "action": "AUTH_LOGOUT",
+      "entityType": "session",
+      "entityId": "prov-user-regina",
+      "summary": "Lilith keluar dari sesi.",
+      "createdAt": "2026-12-13T08:57:36.370Z"
+    },
+    {
+      "id": "act-ac3542e3-f99",
+      "actorUserId": "prov-user-regina",
+      "actorRole": "provider",
+      "actorName": "Lilith",
+      "action": "BOOKING_STATUS_UPDATE",
+      "entityType": "order",
+      "entityId": "HX-2026-7106",
+      "summary": "Lilith memperbarui status pesanan HX-2026-7106 menjadi \"completed\".",
+      "metadata": {
+        "status": "completed",
+        "hasProof": true
+      },
+      "createdAt": "2026-12-13T08:56:35.511Z"
+    },
+    {
+      "id": "act-4aa7be08-f42",
+      "actorUserId": "prov-user-regina",
+      "actorRole": "provider",
+      "actorName": "Lilith",
+      "action": "BOOKING_STATUS_UPDATE",
+      "entityType": "order",
+      "entityId": "HX-2026-7106",
+      "summary": "Lilith memperbarui status pesanan HX-2026-7106 menjadi \"in_progress\".",
+      "metadata": {
+        "status": "in_progress",
+        "hasProof": false
+      },
+      "createdAt": "2026-12-13T08:55:30.398Z"
+    },
+    {
+      "id": "act-1c3b7e0a-df5",
+      "actorUserId": "prov-user-regina",
+      "actorRole": "provider",
+      "actorName": "Lilith",
+      "action": "BOOKING_STATUS_UPDATE",
+      "entityType": "order",
+      "entityId": "HX-2026-7106",
+      "summary": "Lilith memperbarui status pesanan HX-2026-7106 menjadi \"accepted\".",
+      "metadata": {
+        "status": "accepted",
+        "hasProof": false
+      },
+      "createdAt": "2026-12-13T08:54:32.527Z"
+    },
+    {
+      "id": "act-fa278dfb-a4e",
+      "actorUserId": "prov-user-regina",
+      "actorRole": "provider",
+      "actorName": "Lilith",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "prov-user-regina",
+      "summary": "Lilith (provider) masuk ke akun.",
+      "createdAt": "2026-12-13T08:54:16.095Z"
+    },
+    {
+      "id": "act-c79b2b44-ed8",
+      "actorUserId": "prov-user-regina",
+      "actorRole": "provider",
+      "actorName": "Lilith",
+      "action": "PASSWORD_RESET_COMPLETE",
+      "entityType": "user",
+      "entityId": "prov-user-regina",
+      "summary": "Kata sandi akun Lilith berhasil diperbarui melalui verifikasi reset.",
+      "createdAt": "2026-12-13T08:53:56.580Z"
+    },
+    {
+      "id": "act-f30fba1a-e0a",
+      "actorUserId": "prov-user-regina",
+      "actorRole": "provider",
+      "actorName": "Lilith",
+      "action": "PASSWORD_RESET_REQUEST",
+      "entityType": "user",
+      "entityId": "prov-user-regina",
+      "summary": "Permintaan kode reset kata sandi untuk li***@gmail.com.",
+      "createdAt": "2026-12-13T08:53:10.598Z"
+    },
+    {
+      "id": "act-f172256d-36a",
+      "actorUserId": "usr-a82601e8",
+      "actorRole": "customer",
+      "actorName": "Siti Nursinta",
+      "action": "AUTH_LOGOUT",
+      "entityType": "session",
+      "entityId": "usr-a82601e8",
+      "summary": "Siti Nursinta keluar dari sesi.",
+      "createdAt": "2026-12-13T08:51:51.709Z"
+    },
+    {
+      "id": "act-f39cf932-7ac",
+      "actorUserId": "usr-a82601e8",
+      "actorRole": "customer",
+      "actorName": "Siti Nursinta",
+      "action": "BOOKING_PAID",
+      "entityType": "order",
+      "entityId": "HX-2026-7106",
+      "summary": "Siti Nursinta menyelesaikan pembayaran Rp 189.000 untuk pesanan HX-2026-7106.",
+      "metadata": {
+        "paymentMethod": "QRIS Instan",
+        "totalAmount": 189000
+      },
+      "createdAt": "2026-12-13T08:51:16.808Z"
+    },
+    {
+      "id": "act-415c52eb-31f",
+      "actorUserId": "usr-a82601e8",
+      "actorRole": "customer",
+      "actorName": "Siti Nursinta",
+      "action": "BOOKING_CREATE",
+      "entityType": "order",
+      "entityId": "HX-2026-7106",
+      "summary": "Siti Nursinta membuat pesanan HX-2026-7106 (Signature Home Cleaning) dengan penyedia Lilith.",
+      "metadata": {
+        "totalAmount": 189000,
+        "bookingDate": "2026-12-14"
+      },
+      "createdAt": "2026-12-13T08:51:09.273Z"
+    },
+    {
+      "id": "act-d949309f-166",
+      "actorUserId": "usr-877205c3",
+      "actorRole": "customer",
+      "actorName": "Lilia",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "usr-877205c3",
+      "summary": "Lilia (customer) masuk ke akun.",
+      "createdAt": "2026-12-13T08:46:16.363Z"
+    },
+    {
+      "id": "act-ddaae7f0-ab3",
+      "actorUserId": "usr-877205c3",
+      "actorRole": "customer",
+      "actorName": "Lilia",
+      "action": "PASSWORD_RESET_COMPLETE",
+      "entityType": "user",
+      "entityId": "usr-877205c3",
+      "summary": "Kata sandi akun Lilia berhasil diperbarui melalui verifikasi reset.",
+      "createdAt": "2026-12-13T08:46:11.211Z"
+    },
+    {
+      "id": "act-4f4b2346-474",
+      "actorUserId": "usr-877205c3",
+      "actorRole": "customer",
+      "actorName": "Lilia",
+      "action": "PASSWORD_RESET_REQUEST",
+      "entityType": "user",
+      "entityId": "usr-877205c3",
+      "summary": "Permintaan kode reset kata sandi untuk li***@gmail.com.",
+      "createdAt": "2026-12-13T08:46:03.427Z"
+    },
+    {
+      "id": "act-8ca3e269-5b8",
+      "actorUserId": "admin-root",
+      "actorRole": "admin",
+      "actorName": "Atmin | HomeExa",
+      "action": "AUTH_LOGOUT",
+      "entityType": "session",
+      "entityId": "admin-root",
+      "summary": "Atmin | HomeExa keluar dari sesi.",
+      "createdAt": "2026-12-13T08:45:51.239Z"
+    },
+    {
+      "id": "act-d5783166-ea9",
+      "actorUserId": "admin-root",
+      "actorRole": "admin",
+      "actorName": "Atmin | HomeExa",
+      "action": "ADMIN_GALLERY_CREATE",
+      "entityType": "gallery",
+      "entityId": "gal-ad00cb2f",
+      "summary": "Atmin | HomeExa menambahkan foto galeri \"Jasa Amalan Pengusir Karbit\".",
+      "createdAt": "2026-12-13T08:43:58.691Z"
+    },
+    {
+      "id": "act-f6e92fe3-905",
+      "actorUserId": "usr-a82601e8",
+      "actorRole": "customer",
+      "actorName": "Siti Nursinta",
+      "action": "AUTH_REGISTER",
+      "entityType": "user",
+      "entityId": "usr-a82601e8",
+      "summary": "Siti Nursinta mendaftar sebagai Customer baru.",
+      "metadata": {
+        "email": "sitinursinta04@gmail.com",
+        "role": "customer"
+      },
+      "createdAt": "2026-12-13T08:42:12.169Z"
+    },
+    {
+      "id": "act-d66490f0-f82",
+      "actorUserId": "admin-root",
+      "actorRole": "admin",
+      "actorName": "Atmin | HomeExa",
+      "action": "ADMIN_SERVICE_CREATE",
+      "entityType": "service",
+      "entityId": "srv-7dfce0e2",
+      "summary": "Atmin | HomeExa menambahkan paket layanan katalog \"IRT Harian\".",
+      "createdAt": "2026-12-13T08:39:55.658Z"
+    },
+    {
+      "id": "act-27b16ea9-d20",
+      "actorUserId": "admin-root",
+      "actorRole": "admin",
+      "actorName": "Atmin | HomeExa",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "admin-root",
+      "summary": "Atmin | HomeExa masuk ke Dashboard Admin.",
+      "createdAt": "2026-12-13T08:37:15.468Z"
+    },
+    {
+      "id": "act-3cff1ecd-9b4",
+      "actorUserId": "admin-root",
+      "actorRole": "admin",
+      "actorName": "Atmin | HomeExa",
+      "action": "ADMIN_GALLERY_CREATE",
+      "entityType": "gallery",
+      "entityId": "gal-541e317d",
+      "summary": "Atmin | HomeExa menambahkan foto galeri \"Jasa Setup Room PC\".",
+      "createdAt": "2026-12-13T08:33:36.029Z"
+    },
+    {
+      "id": "act-0c807eaa-b5e",
+      "actorUserId": "admin-root",
+      "actorRole": "admin",
+      "actorName": "Atmin | HomeExa",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "admin-root",
+      "summary": "Atmin | HomeExa masuk ke Dashboard Admin.",
+      "createdAt": "2026-12-13T08:31:14.372Z"
+    },
+    {
+      "id": "act-0b636356-55d",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_DB_READY",
+      "entityType": "database",
+      "entityId": "sqlite",
+      "summary": "Server HomeExa terhubung ke SQLite Lokal (.data/homeexa.sqlite).",
+      "metadata": {
+        "dialect": "sqlite",
+        "mode": "SQLite Lokal (.data/homeexa.sqlite)",
+        "externalConnected": false,
+        "sslEnabled": false
+      },
+      "createdAt": "2026-12-13T08:24:07.924Z"
+    },
+    {
+      "id": "act-a181a336-e87",
+      "actorUserId": "admin-root",
+      "actorRole": "admin",
+      "actorName": "Administrator HomeExa",
+      "action": "BACKUP_RESTORE",
+      "entityType": "database",
+      "entityId": "sqlite",
+      "summary": "Administrator HomeExa memulihkan database lokal & aset gambar dari file backup JSON.",
+      "metadata": {
+        "users": 7,
+        "providers": 4,
+        "services": 6,
+        "orders": 6,
+        "galleryItems": 5,
+        "restoredImagesCount": 7
+      },
+      "createdAt": "2026-12-12T22:02:27.384Z"
+    },
+    {
+      "id": "act-061efa57-df1",
+      "actorUserId": "admin-root",
+      "actorRole": "admin",
+      "actorName": "Administrator HomeExa",
+      "action": "AUTH_LOGIN",
+      "entityType": "session",
+      "entityId": "admin-root",
+      "summary": "Administrator HomeExa masuk ke Dashboard Admin.",
+      "createdAt": "2026-12-12T22:01:13.956Z"
+    },
+    {
+      "id": "act-5e7304e2-172",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_DB_READY",
+      "entityType": "database",
+      "entityId": "sqlite",
+      "summary": "Server HomeExa terhubung ke SQLite Lokal (.data/homeexa.sqlite).",
+      "metadata": {
+        "dialect": "sqlite",
+        "mode": "SQLite Lokal (.data/homeexa.sqlite)",
+        "externalConnected": false,
+        "sslEnabled": false
+      },
+      "createdAt": "2026-12-12T21:58:39.051Z"
+    },
+    {
+      "id": "act-bc0f73c2-f04",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_DB_READY",
+      "entityType": "database",
+      "entityId": "sqlite",
+      "summary": "Server HomeExa terhubung ke SQLite Lokal (.data/homeexa.sqlite).",
+      "metadata": {
+        "dialect": "sqlite",
+        "mode": "SQLite Lokal (.data/homeexa.sqlite)",
+        "externalConnected": false,
+        "sslEnabled": false
+      },
+      "createdAt": "2026-12-12T21:38:14.988Z"
+    },
+    {
+      "id": "act-49195b88-c34",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_DB_READY",
+      "entityType": "database",
+      "entityId": "sqlite",
+      "summary": "Server HomeExa terhubung ke SQLite Lokal (.data/homeexa.sqlite).",
+      "metadata": {
+        "dialect": "sqlite",
+        "mode": "SQLite Lokal (.data/homeexa.sqlite)",
+        "externalConnected": false,
+        "sslEnabled": false
+      },
+      "createdAt": "2026-12-12T21:32:30.367Z"
+    },
+    {
+      "id": "act-4fad6f7d-538",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_DB_READY",
+      "entityType": "database",
+      "entityId": "sqlite",
+      "summary": "Server HomeExa terhubung ke SQLite Lokal (.data/homeexa.sqlite).",
+      "metadata": {
+        "dialect": "sqlite",
+        "mode": "SQLite Lokal (.data/homeexa.sqlite)",
+        "externalConnected": false,
+        "sslEnabled": false
+      },
+      "createdAt": "2026-12-12T21:22:14.706Z"
+    },
+    {
+      "id": "act-aed9e0bd-f20",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_DB_READY",
+      "entityType": "database",
+      "entityId": "sqlite",
+      "summary": "Server HomeExa terhubung ke SQLite Lokal (.data/homeexa.sqlite).",
+      "metadata": {
+        "dialect": "sqlite",
+        "mode": "SQLite Lokal (.data/homeexa.sqlite)",
+        "externalConnected": false,
+        "sslEnabled": false
+      },
+      "createdAt": "2026-12-12T21:07:49.434Z"
+    },
+    {
+      "id": "act-06a72aa9-211",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_DB_READY",
+      "entityType": "database",
+      "entityId": "sqlite",
+      "summary": "Server HomeExa terhubung ke SQLite Lokal (.data/homeexa.sqlite).",
+      "metadata": {
+        "dialect": "sqlite",
+        "mode": "SQLite Lokal (.data/homeexa.sqlite)",
+        "externalConnected": false,
+        "sslEnabled": false
+      },
+      "createdAt": "2026-12-12T21:03:13.148Z"
+    },
+    {
+      "id": "act-30112e4e-e32",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_DB_READY",
+      "entityType": "database",
+      "entityId": "postgres",
+      "summary": "Server HomeExa terhubung ke PostgreSQL Lokal (.data/pgdata).",
+      "metadata": {
+        "dialect": "postgres",
+        "mode": "PostgreSQL Lokal (.data/pgdata)",
+        "externalConnected": false,
+        "sslEnabled": false
+      },
+      "createdAt": "2026-12-12T20:52:57.961Z"
+    },
+    {
+      "id": "act-4c8acec3-cc0",
+      "actorUserId": "system",
+      "actorRole": "system",
+      "actorName": "Sistem HomeExa",
+      "action": "SYSTEM_MIGRATE_DATA",
+      "entityType": "database",
+      "entityId": "postgres",
+      "summary": "Migrasi data awal dari penyimpanan lokal ke database (PostgreSQL Lokal (.data/pgdata)) selesai.",
+      "metadata": {
+        "users": 6,
+        "providers": 4,
+        "services": 4,
+        "orders": 4
+      },
+      "createdAt": "2026-12-12T18:39:00.704Z"
+    }
+  ],
+  "systemMeta": {
+    "initial_seed_completed": {
+      "value": "true",
+      "updatedAt": "2026-12-13T09:27:32.111Z"
+    },
+    "storage_engine": {
+      "value": "json-file",
+      "updatedAt": "2026-12-13T09:27:32.111Z"
+    }
+  }
+}
