@@ -83,6 +83,7 @@ export function ProviderWorkspace({ authToken, onProviderUpdated }: ProviderWork
   const [editSrvUnit, setEditSrvUnit] = useState("jam");
   const [editSrvDesc, setEditSrvDesc] = useState("");
   const [editSrvImage, setEditSrvImage] = useState<string>("");
+  const [editSrvMapOpen, setEditSrvMapOpen] = useState(false);
 
   // Rejection reason per order
   const [rejectReason, setRejectReason] = useState<Record<string, string>>({});
@@ -112,6 +113,7 @@ export function ProviderWorkspace({ authToken, onProviderUpdated }: ProviderWork
   const [newSrvName, setNewSrvName] = useState("");
   const [newSrvCategoryId, setNewSrvCategoryId] = useState("home-cleaning");
   const [newSrvLocation, setNewSrvLocation] = useState("");
+  const [newSrvMapOpen, setNewSrvMapOpen] = useState(false);
   const [newSrvPrice, setNewSrvPrice] = useState("130000");
   const [newSrvUnit, setNewSrvUnit] = useState("jam");
   const [newSrvDesc, setNewSrvDesc] = useState("");
@@ -298,6 +300,7 @@ export function ProviderWorkspace({ authToken, onProviderUpdated }: ProviderWork
     setEditSrvUnit(srv.unit);
     setEditSrvDesc(srv.description);
     setEditSrvImage(srv.image);
+    setEditSrvMapOpen(false);
   };
 
   const handleSaveEditService = async (e: FormEvent) => {
@@ -1057,9 +1060,19 @@ export function ProviderWorkspace({ authToken, onProviderUpdated }: ProviderWork
             </div>
 
             <div>
-              <label htmlFor="new-srv-location" className="block text-xs font-semibold text-slate-700">
-                Lokasi / Area Layanan
-              </label>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label htmlFor="new-srv-location" className="block text-xs font-semibold text-slate-700">
+                  Lokasi / Area Layanan
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setNewSrvMapOpen((prev) => !prev)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#6cddff] bg-[#ECF9FF] px-2 py-0.5 text-[11px] font-bold text-[#0077AA] hover:bg-[#D8F3FF]"
+                >
+                  <Navigation className="h-3 w-3" />
+                  <span>{newSrvMapOpen ? "Tutup Peta" : "Ambil dari Google Maps"}</span>
+                </button>
+              </div>
               <input
                 id="new-srv-location"
                 type="text"
@@ -1069,6 +1082,18 @@ export function ProviderWorkspace({ authToken, onProviderUpdated }: ProviderWork
                 placeholder="Contoh: Jakarta Selatan & Pusat"
                 className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#00B4F0] focus:outline-none"
               />
+              {newSrvMapOpen && (
+                <div className="mt-2.5">
+                  <GoogleMapsAddressPicker
+                    initialAddress={newSrvLocation}
+                    initialCoords={null}
+                    onSelectLocation={({ address: nextAddr }) => {
+                      setNewSrvLocation(nextAddr);
+                    }}
+                    onClose={() => setNewSrvMapOpen(false)}
+                  />
+                </div>
+              )}
               <p className="mt-1 text-[11px] text-slate-500">
                 Terisi otomatis dari area profil Anda dan tampil di katalog pelanggan.
               </p>
@@ -1801,7 +1826,17 @@ export function ProviderWorkspace({ authToken, onProviderUpdated }: ProviderWork
                     </select>
                   </div>
                   <div>
-                    <label className="block font-semibold text-slate-700">Lokasi Layanan</label>
+                    <div className="flex items-center justify-between gap-1">
+                      <label className="block font-semibold text-slate-700">Lokasi Layanan</label>
+                      <button
+                        type="button"
+                        onClick={() => setEditSrvMapOpen((prev) => !prev)}
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0077AA] hover:underline"
+                      >
+                        <Navigation className="h-3 w-3" />
+                        <span>{editSrvMapOpen ? "Tutup" : "Google Maps"}</span>
+                      </button>
+                    </div>
                     <input
                       type="text"
                       required
@@ -1811,6 +1846,17 @@ export function ProviderWorkspace({ authToken, onProviderUpdated }: ProviderWork
                     />
                   </div>
                 </div>
+
+                {editSrvMapOpen && (
+                  <GoogleMapsAddressPicker
+                    initialAddress={editSrvLocation}
+                    initialCoords={null}
+                    onSelectLocation={({ address: nextAddr }) => {
+                      setEditSrvLocation(nextAddr);
+                    }}
+                    onClose={() => setEditSrvMapOpen(false)}
+                  />
+                )}
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>

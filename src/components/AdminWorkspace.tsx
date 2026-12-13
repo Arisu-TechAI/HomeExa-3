@@ -15,6 +15,7 @@ import {
   Lock,
   MapPin,
   MessageSquare,
+  Navigation,
   Pencil,
   Plus,
   RefreshCw,
@@ -52,6 +53,11 @@ import {
   type ProviderVerificationFilter,
 } from "../utils/marketplaceRules";
 import { BackupRestoreCard } from "./BackupRestoreCard";
+import {
+  GoogleMapsAddressGeocodePreview,
+  GoogleMapsAddressPicker,
+  GoogleMapsLocationPreview,
+} from "./GoogleMapsAddressPicker";
 import { ProviderAdminChatPanel } from "./ProviderAdminChatPanel";
 import { SafeImage } from "./SafeImage";
 import { SecureDocumentPreview } from "./SecureDocumentPreview";
@@ -101,6 +107,7 @@ export function AdminWorkspace({ onMarketplaceMutated, onDataRestored }: AdminWo
   const [newAdminSrvUnit, setNewAdminSrvUnit] = useState("jam");
   const [newAdminSrvDesc, setNewAdminSrvDesc] = useState("");
   const [newAdminSrvImage, setNewAdminSrvImage] = useState<string>("");
+  const [newAdminSrvMapOpen, setNewAdminSrvMapOpen] = useState(false);
   const [savingAdminService, setSavingAdminService] = useState(false);
 
   const [editingAdminService, setEditingAdminService] = useState<MarketplaceService | null>(null);
@@ -112,7 +119,9 @@ export function AdminWorkspace({ onMarketplaceMutated, onDataRestored }: AdminWo
   const [editAdminSrvUnit, setEditAdminSrvUnit] = useState("jam");
   const [editAdminSrvDesc, setEditAdminSrvDesc] = useState("");
   const [editAdminSrvImage, setEditAdminSrvImage] = useState("");
+  const [editAdminSrvMapOpen, setEditAdminSrvMapOpen] = useState(false);
   const [busyAdminServiceId, setBusyAdminServiceId] = useState<string | null>(null);
+  const [inspectedOrderMap, setInspectedOrderMap] = useState<BookingOrder | null>(null);
 
   // Admin gallery photo add/delete state
   const [newGalTitle, setNewGalTitle] = useState("");
@@ -351,6 +360,7 @@ export function AdminWorkspace({ onMarketplaceMutated, onDataRestored }: AdminWo
     setEditAdminSrvUnit(srv.unit);
     setEditAdminSrvDesc(srv.description);
     setEditAdminSrvImage(srv.image);
+    setEditAdminSrvMapOpen(false);
   };
 
   const handleAdminSaveEditService = async (e: FormEvent) => {
@@ -1121,7 +1131,17 @@ export function AdminWorkspace({ onMarketplaceMutated, onDataRestored }: AdminWo
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Area Layanan</label>
+                <div className="flex items-center justify-between gap-2">
+                  <label className="block text-xs font-semibold text-slate-700">Area Layanan</label>
+                  <button
+                    type="button"
+                    onClick={() => setNewAdminSrvMapOpen((prev) => !prev)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#6cddff] bg-[#ECF9FF] px-2 py-0.5 text-[11px] font-bold text-[#0077AA] hover:bg-[#D8F3FF]"
+                  >
+                    <Navigation className="h-3 w-3" />
+                    <span>{newAdminSrvMapOpen ? "Tutup Peta" : "Ambil dari Google Maps"}</span>
+                  </button>
+                </div>
                 <input
                   type="text"
                   required
@@ -1129,6 +1149,18 @@ export function AdminWorkspace({ onMarketplaceMutated, onDataRestored }: AdminWo
                   onChange={(e) => setNewAdminSrvLocation(e.target.value)}
                   className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
                 />
+                {newAdminSrvMapOpen && (
+                  <div className="mt-2.5">
+                    <GoogleMapsAddressPicker
+                      initialAddress={newAdminSrvLocation}
+                      initialCoords={null}
+                      onSelectLocation={({ address: nextAddr }) => {
+                        setNewAdminSrvLocation(nextAddr);
+                      }}
+                      onClose={() => setNewAdminSrvMapOpen(false)}
+                    />
+                  </div>
+                )}
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700">Deskripsi</label>
@@ -1318,6 +1350,7 @@ export function AdminWorkspace({ onMarketplaceMutated, onDataRestored }: AdminWo
                 <th className="px-4 py-3">Penyedia</th>
                 <th className="px-4 py-3">Jadwal</th>
                 <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3">Lokasi</th>
                 <th className="px-4 py-3 text-right">Total</th>
               </tr>
             </thead>
@@ -1333,6 +1366,16 @@ export function AdminWorkspace({ onMarketplaceMutated, onDataRestored }: AdminWo
                   </td>
                   <td className="px-4 py-3 font-semibold text-slate-800">
                     {getOrderStatusLabel(order.status)}
+                  </td>
+                  <td className="px-4 py-3">
+                    <button
+                      type="button"
+                      onClick={() => setInspectedOrderMap(order)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#6cddff] bg-[#ECF9FF] px-2.5 py-1 text-[11px] font-bold text-[#0077AA] hover:bg-[#D8F3FF]"
+                    >
+                      <MapPin className="h-3 w-3" />
+                      <span>{order.locationCoords ? "Lihat Pin" : "Peta"}</span>
+                    </button>
                   </td>
                   <td className="px-4 py-3 text-right font-bold text-slate-950 tabular-nums">
                     {formatIDR(order.totalAmount)}
@@ -1966,7 +2009,17 @@ export function AdminWorkspace({ onMarketplaceMutated, onDataRestored }: AdminWo
                     </select>
                   </div>
                   <div>
-                    <label className="block font-semibold text-slate-700">Area Layanan</label>
+                    <div className="flex items-center justify-between gap-1">
+                      <label className="block font-semibold text-slate-700">Area Layanan</label>
+                      <button
+                        type="button"
+                        onClick={() => setEditAdminSrvMapOpen((prev) => !prev)}
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0077AA] hover:underline"
+                      >
+                        <Navigation className="h-3 w-3" />
+                        <span>{editAdminSrvMapOpen ? "Tutup" : "Google Maps"}</span>
+                      </button>
+                    </div>
                     <input
                       type="text"
                       required
@@ -1976,6 +2029,17 @@ export function AdminWorkspace({ onMarketplaceMutated, onDataRestored }: AdminWo
                     />
                   </div>
                 </div>
+
+                {editAdminSrvMapOpen && (
+                  <GoogleMapsAddressPicker
+                    initialAddress={editAdminSrvLocation}
+                    initialCoords={null}
+                    onSelectLocation={({ address: nextAddr }) => {
+                      setEditAdminSrvLocation(nextAddr);
+                    }}
+                    onClose={() => setEditAdminSrvMapOpen(false)}
+                  />
+                )}
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
@@ -2049,6 +2113,63 @@ export function AdminWorkspace({ onMarketplaceMutated, onDataRestored }: AdminWo
                   </button>
                 </div>
               </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Order Google Maps Location Modal */}
+      <AnimatePresence>
+        {inspectedOrderMap && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setInspectedOrderMap(null);
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              className="w-full max-w-lg rounded-3xl bg-white p-5 shadow-2xl"
+            >
+              <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                  <p className="font-mono text-xs font-bold text-[#008AC4]">{inspectedOrderMap.id}</p>
+                  <h3 className="text-base font-extrabold text-slate-950">
+                    Lokasi Kunjungan · {inspectedOrderMap.serviceName}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-slate-600">
+                    Pelanggan: {inspectedOrderMap.customerName} · Mitra: {inspectedOrderMap.providerName}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setInspectedOrderMap(null)}
+                  aria-label="Tutup lokasi pesanan"
+                  className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-950"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="mt-3 space-y-2 text-xs">
+                <p className="font-semibold text-slate-800">{inspectedOrderMap.address}</p>
+                {inspectedOrderMap.locationCoords ? (
+                  <GoogleMapsLocationPreview
+                    coords={inspectedOrderMap.locationCoords}
+                    address={inspectedOrderMap.address}
+                    label="Titik Lokasi Pesanan"
+                  />
+                ) : (
+                  <GoogleMapsAddressGeocodePreview
+                    address={inspectedOrderMap.address}
+                    label="Perkiraan Lokasi Alamat"
+                  />
+                )}
+              </div>
             </motion.div>
           </motion.div>
         )}

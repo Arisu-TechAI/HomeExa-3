@@ -15,6 +15,7 @@ import type {
   BookingOrder,
   GalleryDocumentationItem,
   MarketplaceService,
+  MediaFileMetadata,
   OrderNotification,
   ProviderAdminMessage,
   ProviderProfile,
@@ -37,6 +38,7 @@ import {
   type EmbeddedBackupImage,
   type EmbeddedBackupMediaRow,
 } from "./mediaStore.js";
+import { isReadOnlyOnlineMode } from "./runtimeMode.js";
 
 export type { AdminCredentialRecord, AdminProfileRecord, PasswordResetChallengeRecord };
 
@@ -76,11 +78,12 @@ class MarketplaceRepository {
   }
 
   saveDatabase(): void {
-    if (!this.state) return;
+    if (!this.state || isReadOnlyOnlineMode()) return;
     saveDatabase(this.state, DATABASE_JSON_PATH);
   }
 
   private persistSync(): void {
+    if (isReadOnlyOnlineMode()) return;
     this.saveDatabase();
   }
 
@@ -119,6 +122,10 @@ class MarketplaceRepository {
     this.readyPromise = Promise.resolve().then(async () => {
       await db.init();
       const state = this.ensureStateSync();
+
+      if (isReadOnlyOnlineMode()) {
+        return;
+      }
 
       // Convert any leftover inline data: images into physical files in public/uploads/
       let sanitizedAny = false;
@@ -993,6 +1000,58 @@ class MarketplaceRepository {
       },
       embeddedImages,
       embeddedMediaFiles,
+    };
+  }
+
+  async getSandboxBaselineSnapshot(): Promise<{
+    readOnlyOnline: boolean;
+    authConfig: {
+      hasEnvAdminPasscode: boolean;
+      adminClaimed: boolean;
+    };
+    adminPublicUser: PublicUser;
+    storage: StorageSummary;
+    data: {
+      users: PublicUser[];
+      categories: ServiceCategory[];
+      providers: ProviderProfile[];
+      services: MarketplaceService[];
+      orders: BookingOrder[];
+      notifications: OrderNotification[];
+      providerChats: ProviderAdminMessage[];
+      galleryItems: GalleryDocumentationItem[];
+      mediaFilesMetadata: MediaFileMetadata[];
+      activityLogs: ActivityLogEntry[];
+    };
+  }> {
+    await this.init();
+    const state = this.ensureStateSync();
+    const [adminPublicUser, storage] = await Promise.all([
+      this.getAdminPublicUser(),
+      this.getStorageSummary(),
+    ]);
+    return {
+      readOnlyOnline: isReadOnlyOnlineMode(),
+      authConfig: {
+        hasEnvAdminPasscode: Boolean(
+          process.env.ADMIN_PASSCODE && process.env.ADMIN_PASSCODE.trim().length > 0,
+        ),
+        adminClaimed: Boolean(state.adminCredential),
+      },
+      adminPublicUser: structuredClone(adminPublicUser),
+      storage: structuredClone(storage),
+      data: {
+        users: state.users.map((u) => structuredClone(this.toPublicUser(u))),
+        categories: state.categories.map((c) => structuredClone(c)),
+        providers: state.providers.map((p) => structuredClone(p)),
+        services: state.services.map((s) => structuredClone(s)),
+        orders: state.orders.map((o) => structuredClone(o)),
+        notifications: state.notifications.map((n) => structuredClone(n)),
+        providerChats: state.providerChats.map((c) => structuredClone(c)),
+        galleryItems: state.galleryItems.map((g) => structuredClone(g)),
+        mediaFilesMetadata: state.mediaFilesMetadata.map((m) => structuredClone(m)),
+        activityLogs: state.activityLogs.map((a) => structuredClone(a)),
+      },
     };
   }
 

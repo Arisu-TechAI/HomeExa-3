@@ -5,6 +5,7 @@ import {
   Clock,
   Image as ImageIcon,
   MapPin,
+  Navigation,
   RefreshCw,
   ShieldCheck,
   Star,
@@ -24,6 +25,7 @@ import type {
 import { apiRequest } from "../utils/apiClient";
 import { prepareCompressedImageUpload } from "../utils/fileUpload";
 import { formatIDR, getOrderStatusLabel } from "../utils/marketplaceRules";
+import { GoogleMapsLocationPreview } from "./GoogleMapsAddressPicker";
 import { SafeImage } from "./SafeImage";
 
 interface CustomerOrdersPanelProps {
@@ -70,6 +72,7 @@ export function CustomerOrdersPanel({
   const [zoomedImage, setZoomedImage] = useState<{ src: string; title: string; subtitle?: string } | null>(
     null,
   );
+  const [expandedMapOrderId, setExpandedMapOrderId] = useState<string | null>(null);
 
   const approvedProviders = providers.filter((p) => p.verificationStatus === "approved");
 
@@ -289,6 +292,19 @@ export function CustomerOrdersPanel({
                       {order.locationCoords && (
                         <>
                           <span aria-hidden="true">·</span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedMapOrderId((prev) =>
+                                prev === order.id ? null : order.id,
+                              )
+                            }
+                            aria-expanded={expandedMapOrderId === order.id}
+                            className="inline-flex items-center gap-1 rounded-md border border-[#6cddff] bg-[#ECF9FF] px-2 py-0.5 text-[11px] font-bold text-[#0077AA] transition-colors hover:bg-[#D8F3FF]"
+                          >
+                            <Navigation className="h-3 w-3" />
+                            <span>{expandedMapOrderId === order.id ? "Tutup Peta" : "Lihat Peta"}</span>
+                          </button>
                           <a
                             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                               `${order.locationCoords.lat},${order.locationCoords.lng}`,
@@ -297,11 +313,20 @@ export function CustomerOrdersPanel({
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-xs font-bold text-[#008AC4] underline hover:text-slate-950"
                           >
-                            Lihat Pin Google Maps
+                            Buka Google Maps
                           </a>
                         </>
                       )}
                     </p>
+                    {order.locationCoords && expandedMapOrderId === order.id && (
+                      <div className="mt-2 max-w-lg">
+                        <GoogleMapsLocationPreview
+                          coords={order.locationCoords}
+                          address={order.address}
+                          label="Lokasi Kunjungan Pesanan"
+                        />
+                      </div>
+                    )}
                     {order.notes && (
                       <p className="mt-1 text-xs text-slate-500">Catatan Anda: {order.notes}</p>
                     )}

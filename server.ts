@@ -12,6 +12,7 @@ import { db } from "./server/db.js";
 import {
   ensurePublicUploadsDir,
   getMediaFileById,
+  getPublicUploadsDir,
   listMediaFilesMetadata,
   saveDataUrlToMediaFile,
   saveDataUrlToPublicUpload,
@@ -33,6 +34,7 @@ import {
   computeAdminMetrics,
   formatRemainingCooldown,
   isSafeAvatarUrl,
+  parseForwardGeocodePayload,
   parseReverseGeocodePayload,
   sanitizeDocumentPreview,
   sanitizeImageDataUrl,
@@ -61,6 +63,7 @@ const cliPort = Number(readCliArg("--port"));
 const PORT = Number.isFinite(cliPort) && cliPort > 0 ? cliPort : Number(process.env.PORT) || 3000;
 const HOST = readCliArg("--host") || process.env.HOST || "0.0.0.0";
 const IS_PRODUCTION = process.env.NODE_ENV === "production";
+const isReadOnlyOnline = process.env.NODE_ENV === "production";
 const SESSION_COOKIE_NAME = "homeexa_session";
 
 function asyncHandler(
@@ -188,27 +191,46 @@ async function startServer() {
   });
   app.use(express.urlencoded({ extended: true, limit: "15mb" }));
 
-  // Serve permanently stored uploaded images from public/uploads/ in both dev and production
-  const publicUploadsDir = ensurePublicUploadsDir();
-  app.use(
-    "/uploads",
-    express.static(publicUploadsDir, {
-      maxAge: "7d",
-      setHeaders: (res) => {
-        res.setHeader("X-Content-Type-Options", "nosniff");
-      },
-    }),
-  );
+  // Serve existing uploaded images from public/uploads/; only create directory locally
+  const publicUploadsDir = isReadOnlyOnline ? getPublicUploadsDir() : ensurePublicUploadsDir();
+  if (fs.existsSync(publicUploadsDir)) {
+    app.use(
+      "/uploads",
+      express.static(publicUploadsDir, {
+        maxAge: "7d",
+        setHeaders: (res) => {
+          res.setHeader("X-Content-Type-Options", "nosniff");
+        },
+      }),
+    );
+  }
   const srcAssetsDir = path.join(process.cwd(), "src", "assets");
   if (fs.existsSync(srcAssetsDir)) {
     app.use("/src/assets", express.static(srcAssetsDir, { maxAge: "7d" }));
   }
 
-  // CSRF check for cookie-authenticated state-changing requests
+  // CSRF check & Production Read-Only Sandbox guard for state-changing requests
+  const READ_ONLY_SAFE_POST_ROUTES = new Set([
+    "/auth/login",
+    "/auth/verify-password",
+    "/auth/logout",
+    "/recommendation",
+  ]);
   app.use("/api", (req, res, next) => {
     if (["POST", "PUT", "PATCH", "DELETE"].includes(req.method)) {
       if (!isTrustedCookieMutation(req)) {
         res.status(403).json({ error: "Permintaan lintas asal tidak diizinkan." });
+        return;
+      }
+      if (
+        isReadOnlyOnline &&
+        !(req.method === "POST" && READ_ONLY_SAFE_POST_ROUTES.has(req.path))
+      ) {
+        res.status(403).json({
+          error:
+            "Server berjalan dalam mode sandbox read-only. Perubahan pengunjung online disimpan terisolasi di sessionStorage browser.",
+          readOnlyOnline: true,
+        });
         return;
       }
     }
@@ -220,9 +242,20 @@ async function startServer() {
     res.json({
       ok: true,
       brand: APP_CONFIG.brandName,
+      readOnlyOnline: isReadOnlyOnline,
       database: db.getInfo(),
     });
   });
+
+  // Clean baseline snapshot for online browser sessionStorage sandbox
+  app.get(
+    "/api/sandbox/baseline",
+    asyncHandler(async (_req, res) => {
+      const snapshot = await repo.getSandboxBaselineSnapshot();
+      res.setHeader("Cache-Control", "no-store");
+      res.json(snapshot);
+    }),
+  );
 
   // Compressed media file serving endpoint (public assets & access-controlled provider documents)
   app.get(
@@ -295,6 +328,7 @@ async function startServer() {
 
       const seedCompleted = await repo.getSystemMeta("initial_seed_completed");
       res.json({
+        readOnlyOnline: isReadOnlyOnline,
         categories,
         services: servicesWithLocation,
         providers: activeProviders,
@@ -542,6 +576,15 @@ async function startServer() {
           return;
         }
 
+        if (isReadOnlyOnline) {
+          res.json({
+            sandboxVerified: true,
+            user: adminPublicUser,
+            notifications: [],
+          });
+          return;
+        }
+
         const token = await repo.createSession("admin-root", "admin");
         setSessionCookie(req, res, token);
         await repo.recordActivity({
@@ -589,7 +632,7 @@ async function startServer() {
         const a = Buffer.from(String(password));
         const b = Buffer.from(String(user.password));
         passwordMatched = a.length === b.length && crypto.timingSafeEqual(a, b);
-        if (passwordMatched) {
+        if (passwordMatched && !isReadOnlyOnline) {
           const { hash, salt } = hashSecret(String(password));
           user.passwordHash = hash;
           user.passwordSalt = salt;
@@ -614,6 +657,17 @@ async function startServer() {
           ? (await repo.findProviderByUserId(user.id)) ?? undefined
           : undefined;
 
+      if (isReadOnlyOnline) {
+        const notifications = await repo.listNotificationsByUser(user.id);
+        res.json({
+          sandboxVerified: true,
+          user: repo.toPublicUser(user),
+          provider,
+          notifications,
+        });
+        return;
+      }
+
       const token = await repo.createSession(user.id, user.role);
       setSessionCookie(req, res, token);
       const notifications = await repo.listNotificationsByUser(user.id);
@@ -634,6 +688,71 @@ async function startServer() {
         provider,
         notifications,
       });
+    }),
+  );
+
+  // Read-only credential verification (used by online browser sandbox password check)
+  app.post(
+    "/api/auth/verify-password",
+    asyncHandler(async (req, res) => {
+      const { identifier, password } = req.body ?? {};
+      const rawIdentifier = String(identifier ?? "").trim().toLowerCase();
+      if (!rawIdentifier || !password) {
+        res.status(400).json({ valid: false, error: "Identitas dan password wajib diisi." });
+        return;
+      }
+
+      const envAdminPass = process.env.ADMIN_PASSCODE?.trim();
+      const [adminPublicUser, adminCred, adminProfile] = await Promise.all([
+        repo.getAdminPublicUser(),
+        repo.getAdminCredential(),
+        repo.getAdminProfile(),
+      ]);
+
+      const isAdminMatch =
+        rawIdentifier === adminPublicUser.email.toLowerCase() ||
+        (adminPublicUser.username && rawIdentifier === adminPublicUser.username.toLowerCase()) ||
+        (!adminProfile?.email &&
+          !adminCred?.email &&
+          (rawIdentifier === "admin@homeexa.id" || rawIdentifier === "admin"));
+
+      if (isAdminMatch) {
+        let matched = false;
+        if (adminCred?.passwordUpdatedViaReset) {
+          matched = verifySecret(
+            String(password),
+            adminCred.passwordHash,
+            adminCred.passwordSalt,
+          );
+        } else if (envAdminPass && envAdminPass.length > 0) {
+          const a = Buffer.from(String(password));
+          const b = Buffer.from(envAdminPass);
+          matched = a.length === b.length && crypto.timingSafeEqual(a, b);
+        } else if (adminCred) {
+          matched = verifySecret(
+            String(password),
+            adminCred.passwordHash,
+            adminCred.passwordSalt,
+          );
+        }
+        res.json({ valid: matched });
+        return;
+      }
+
+      const user = await repo.findUserByIdentifier(rawIdentifier);
+      if (!user) {
+        res.json({ valid: false });
+        return;
+      }
+      let matched = false;
+      if (user.passwordHash) {
+        matched = verifySecret(String(password), user.passwordHash, user.passwordSalt ?? "");
+      } else if (user.password) {
+        const a = Buffer.from(String(password));
+        const b = Buffer.from(String(user.password));
+        matched = a.length === b.length && crypto.timingSafeEqual(a, b);
+      }
+      res.json({ valid: matched });
     }),
   );
 
@@ -751,6 +870,11 @@ async function startServer() {
   app.post(
     "/api/auth/logout",
     asyncHandler(async (req, res) => {
+      if (isReadOnlyOnline) {
+        clearSessionCookie(req, res);
+        res.json({ ok: true });
+        return;
+      }
       const ctx = await getAuthenticatedContext(req);
       await repo.revokeSession(extractBearerToken(req) || extractSessionCookie(req));
       clearSessionCookie(req, res);
@@ -772,6 +896,10 @@ async function startServer() {
   app.get(
     "/api/auth/me",
     asyncHandler(async (req, res) => {
+      if (isReadOnlyOnline) {
+        res.status(401).json({ error: "Mode sandbox online aktif.", readOnlyOnline: true });
+        return;
+      }
       const ctx = await getAuthenticatedContext(req);
       if (!ctx) {
         res.status(401).json({ error: "Sesi tidak valid atau telah berakhir." });
@@ -3196,6 +3324,106 @@ async function startServer() {
     }
   });
 
+  // Google Maps Server-Side Forward Geocoding Proxy (address -> coords + formattedAddress)
+  app.get("/api/maps/geocode", async (req, res) => {
+    const rawAddress = typeof req.query.address === "string" ? req.query.address.trim() : "";
+    if (!rawAddress || rawAddress.length < 3 || rawAddress.length > 300) {
+      res.status(400).json({ error: "Alamat pencarian tidak valid." });
+      return;
+    }
+
+    const mapsKey =
+      process.env.VITE_GOOGLE_MAPS_API_KEY?.trim() ||
+      process.env.GOOGLE_MAPS_API_KEY?.trim();
+
+    if (!mapsKey) {
+      res.status(503).json({
+        error: "Layanan geocoding Google Maps belum dikonfigurasi.",
+      });
+      return;
+    }
+
+    try {
+      const v4Url = new URL("https://geocode.googleapis.com/v4/geocode/address");
+      v4Url.searchParams.set("addressQuery", rawAddress);
+      v4Url.searchParams.set("languageCode", "id");
+      v4Url.searchParams.set("regionCode", "ID");
+
+      const v4Res = await fetch(v4Url.toString(), {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Goog-Api-Key": mapsKey,
+          "X-Goog-FieldMask":
+            "results.placeId,results.formattedAddress,results.location",
+          "X-Goog-Maps-Solution-ID": "gmp_mcp_codeassist_v1_aistudio",
+        },
+      });
+
+      const v4Body = (await v4Res.json().catch(() => null)) as {
+        error?: { status?: string; message?: string };
+        results?: unknown[];
+      } | null;
+
+      if (
+        v4Res.status === 429 ||
+        v4Body?.error?.status === "RESOURCE_EXHAUSTED"
+      ) {
+        res.status(429).json({
+          error: "Kuota Google Maps Platform telah tercapai.",
+          status: "RESOURCE_EXHAUSTED",
+        });
+        return;
+      }
+
+      if (v4Res.ok && v4Body) {
+        const parsed = parseForwardGeocodePayload(v4Body);
+        if (parsed.coords) {
+          res.json(parsed);
+          return;
+        }
+      }
+
+      const v3Url = new URL("https://maps.googleapis.com/maps/api/geocode/json");
+      v3Url.searchParams.set("address", rawAddress);
+      v3Url.searchParams.set("language", "id");
+      v3Url.searchParams.set("region", "ID");
+      v3Url.searchParams.set("key", mapsKey);
+
+      const v3Res = await fetch(v3Url.toString());
+      const v3Body = (await v3Res.json().catch(() => null)) as {
+        status?: string;
+        results?: unknown[];
+      } | null;
+
+      if (
+        v3Res.status === 429 ||
+        v3Body?.status === "OVER_QUERY_LIMIT" ||
+        v3Body?.status === "RESOURCE_EXHAUSTED"
+      ) {
+        res.status(429).json({
+          error: "Kuota Google Maps Platform telah tercapai.",
+          status: "RESOURCE_EXHAUSTED",
+        });
+        return;
+      }
+
+      if (!v3Res.ok || !v3Body) {
+        res.status(502).json({
+          error: "Gagal mencari titik lokasi di Google Maps.",
+        });
+        return;
+      }
+
+      const parsedFallback = parseForwardGeocodePayload(v3Body);
+      res.json(parsedFallback);
+    } catch {
+      res.status(502).json({
+        error: "Koneksi ke layanan Google Maps terputus.",
+      });
+    }
+  });
+
   // Gemini AI Recommendation Endpoint (/api/recommendation POST)
   app.post(
     "/api/recommendation",
@@ -3323,7 +3551,7 @@ ${catalogSummary}
     const distPath = path.resolve(__dirname, "dist");
     if (fs.existsSync(distPath)) {
       app.use(express.static(distPath));
-      app.get("*", (_req, res) => {
+      app.get(/.*/, (_req, res) => {
         res.sendFile(path.join(distPath, "index.html"));
       });
     }

@@ -25,6 +25,7 @@ import { AuthModal, type AuthSuccessPayload } from "./components/AuthModal";
 import { BrandLogo } from "./components/BrandLogo";
 import { CustomerOrdersPanel } from "./components/CustomerOrdersPanel";
 import { GalleryModal } from "./components/GalleryModal";
+import { GoogleMapsAddressGeocodePreview } from "./components/GoogleMapsAddressPicker";
 import { HeaderSideNavigation, type SideNavItemKey } from "./components/HeaderSideNavigation";
 import { ProviderWorkspace } from "./components/ProviderWorkspace";
 import { SafeImage } from "./components/SafeImage";
@@ -104,6 +105,7 @@ export default function App() {
   const [selectedGalleryId, setSelectedGalleryId] = useState<string | null>(null);
   const [activeSideNavKey, setActiveSideNavKey] = useState<SideNavItemKey | null>(null);
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
+  const [isFooterMapOpen, setIsFooterMapOpen] = useState(false);
   const [openFaqId, setOpenFaqId] = useState<string | null>(APP_CONFIG.faq[0]?.id ?? null);
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -1062,12 +1064,31 @@ export default function App() {
                 </span>
                 <span>{APP_CONFIG.contact.whatsapp}</span>
               </p>
-              <p className="flex items-start gap-2.5 font-medium text-slate-700">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#a8e9fc] text-[#006e9c]">
-                  <MapPin className="h-3.5 w-3.5" />
-                </span>
-                <span className="line-clamp-2 leading-relaxed">{APP_CONFIG.contact.address}</span>
-              </p>
+              <div className="space-y-2">
+                <p className="flex items-start gap-2.5 font-medium text-slate-700">
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#a8e9fc] text-[#006e9c]">
+                    <MapPin className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="flex-1 leading-relaxed">{APP_CONFIG.contact.address}</span>
+                </p>
+                <div className="pl-9">
+                  <button
+                    type="button"
+                    onClick={() => setIsFooterMapOpen((prev) => !prev)}
+                    aria-expanded={isFooterMapOpen}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#008AC4]/40 bg-white px-2.5 py-1 text-[11px] font-bold text-[#0077AA] transition-colors hover:bg-[#ECF9FF]"
+                  >
+                    <MapPin className="h-3 w-3" />
+                    <span>{isFooterMapOpen ? "Tutup Peta Kantor" : "Lihat Peta Kantor"}</span>
+                  </button>
+                  {isFooterMapOpen && (
+                    <GoogleMapsAddressGeocodePreview
+                      address={APP_CONFIG.contact.address}
+                      label="Lokasi Layanan HomeExa"
+                    />
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>

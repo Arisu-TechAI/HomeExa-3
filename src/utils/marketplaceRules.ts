@@ -416,6 +416,39 @@ export function parseReverseGeocodePayload(payload: unknown): ReverseGeocodeResu
   return { formattedAddress: formatted, placeId };
 }
 
+export interface ForwardGeocodeResult {
+  formattedAddress: string | null;
+  placeId: string | null;
+  coords: LocationCoords | null;
+}
+
+export function parseForwardGeocodePayload(payload: unknown): ForwardGeocodeResult {
+  if (!payload || typeof payload !== "object") {
+    return { formattedAddress: null, placeId: null, coords: null };
+  }
+  const base = parseReverseGeocodePayload(payload);
+  const data = payload as {
+    results?: Array<{
+      location?: { latitude?: unknown; longitude?: unknown };
+      geometry?: { location?: { lat?: unknown; lng?: unknown } };
+    }>;
+  };
+  const first = Array.isArray(data.results) ? data.results[0] : undefined;
+  if (!first || typeof first !== "object") {
+    return { ...base, coords: null };
+  }
+  const coords =
+    sanitizeLocationCoords({
+      lat: first.location?.latitude ?? first.geometry?.location?.lat,
+      lng: first.location?.longitude ?? first.geometry?.location?.lng,
+    }) ?? null;
+  return {
+    formattedAddress: base.formattedAddress,
+    placeId: base.placeId,
+    coords,
+  };
+}
+
 export type ProviderVerificationFilter =
   | "all"
   | "pending_verification"

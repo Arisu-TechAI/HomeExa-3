@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useId, useRef, useState, type ChangeEvent } from "react";
 import { apiRequest, getApiAuthToken } from "../utils/apiClient";
+import { exportSandboxBackupSnapshot, isSandboxOnlineMode } from "../utils/sandboxStore";
 
 interface BackupSummaryPreview {
   fileName: string;
@@ -50,22 +51,30 @@ export function BackupRestoreCard({
     setError(null);
     setStatusMsg(null);
     try {
-      const token = getApiAuthToken();
-      const headers: Record<string, string> = {};
-      if (token) {
-        headers.Authorization = `Bearer ${token}`;
-      }
-      const response = await fetch(exportEndpoint, {
-        method: "GET",
-        headers,
-        credentials: "include",
-      });
-      if (!response.ok) {
-        const body = (await response.json().catch(() => ({}))) as { error?: string };
-        throw new Error(body.error || "Gagal mengekspor cadangan data JSON.");
-      }
+      let blob: Blob;
+      if (isSandboxOnlineMode()) {
+        const snapshot = await exportSandboxBackupSnapshot();
+        blob = new Blob([JSON.stringify(snapshot, null, 2)], {
+          type: "application/json;charset=utf-8",
+        });
+      } else {
+        const token = getApiAuthToken();
+        const headers: Record<string, string> = {};
+        if (token) {
+          headers.Authorization = `Bearer ${token}`;
+        }
+        const response = await fetch(exportEndpoint, {
+          method: "GET",
+          headers,
+          credentials: "include",
+        });
+        if (!response.ok) {
+          const body = (await response.json().catch(() => ({}))) as { error?: string };
+          throw new Error(body.error || "Gagal mengekspor cadangan data JSON.");
+        }
 
-      const blob = await response.blob();
+        blob = await response.blob();
+      }
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;

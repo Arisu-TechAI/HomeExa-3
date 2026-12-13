@@ -9,6 +9,7 @@ import {
   type DatabaseMediaEntry,
 } from "../src/data/seedData.js";
 import type { MediaFileMetadata } from "../src/types/marketplace.js";
+import { isReadOnlyOnlineMode } from "./runtimeMode.js";
 
 export type MediaPurpose =
   | "avatar"
@@ -139,7 +140,9 @@ export function getPublicUploadsDir(): string {
 
 export function ensurePublicUploadsDir(): string {
   const dir = getPublicUploadsDir();
-  fs.mkdirSync(dir, { recursive: true });
+  if (!isReadOnlyOnlineMode()) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
   return dir;
 }
 
@@ -149,7 +152,9 @@ export function getRestrictedUploadsDir(): string {
 
 export function ensureRestrictedUploadsDir(): string {
   const dir = getRestrictedUploadsDir();
-  fs.mkdirSync(dir, { recursive: true });
+  if (!isReadOnlyOnlineMode()) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
   return dir;
 }
 
@@ -216,6 +221,7 @@ export async function saveDataUrlToPublicUpload(input: {
   storedBytes: number;
   mimeType: string;
 } | null> {
+  if (isReadOnlyOnlineMode()) return null;
   const parsed = parseBase64DataUrl(input.dataUrl);
   if (!parsed) return null;
   const ext = IMAGE_EXT_BY_MIME[parsed.mimeType];
@@ -274,6 +280,7 @@ export async function saveDataUrlToMediaFile(input: {
   storedBytes: number;
   mimeType: string;
 } | null> {
+  if (isReadOnlyOnlineMode()) return null;
   if (input.accessScope === "public" && input.purpose !== "provider_document") {
     const pub = await saveDataUrlToPublicUpload({
       dataUrl: input.dataUrl,
@@ -425,6 +432,7 @@ export function restorePublicImageFromBase64(input: {
   mimeType?: string;
   base64: string;
 }): string | null {
+  if (isReadOnlyOnlineMode()) return null;
   if (typeof input.base64 !== "string" || !input.base64.trim()) return null;
 
   let rawBase64 = input.base64.trim();
@@ -487,7 +495,13 @@ export function restoreBackupMediaEntryToDisk(
         ? originalName
         : `${purpose}-${row.id.replace(/^file-/, "")}${IMAGE_EXT_BY_MIME[row.mimeType] || ".jpg"}`;
     const targetPath = resolveConfinedUploadPath(targetName);
-    if (targetPath && rawBuffer && rawBuffer.length > 0 && rawBuffer.length <= MAX_RAW_FILE_BYTES) {
+    if (
+      !isReadOnlyOnlineMode() &&
+      targetPath &&
+      rawBuffer &&
+      rawBuffer.length > 0 &&
+      rawBuffer.length <= MAX_RAW_FILE_BYTES
+    ) {
       ensurePublicUploadsDir();
       fs.writeFileSync(targetPath, rawBuffer);
     }

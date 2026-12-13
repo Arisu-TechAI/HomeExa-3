@@ -664,7 +664,7 @@ export function GoogleMapsLocationPreview({
             apiKey={apiKey}
             language="id"
             region="ID"
-            libraries={["marker"]}
+            libraries={["places", "marker"]}
           >
             <GoogleMap
               key={`${safeCoords.lat},${safeCoords.lng}`}
@@ -696,4 +696,107 @@ export function GoogleMapsLocationPreview({
     </div>
   );
 }
+
+interface GoogleMapsAddressGeocodePreviewProps {
+  address: string;
+  label?: string;
+}
+
+export function GoogleMapsAddressGeocodePreview({
+  address,
+  label = "Lokasi Google Maps",
+}: GoogleMapsAddressGeocodePreviewProps) {
+  const [coords, setCoords] = useState<LocationCoords | null>(null);
+  const [resolvedAddress, setResolvedAddress] = useState<string>(address);
+  const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    const trimmed = address.trim();
+    if (!trimmed) {
+      setLoading(false);
+      setErrorMsg("Alamat tidak tersedia untuk dipetakan.");
+      return;
+    }
+
+    let cancelled = false;
+    setLoading(true);
+    setErrorMsg(null);
+    setCoords(null);
+
+    fetch(`/api/maps/geocode?address=${encodeURIComponent(trimmed)}`)
+      .then(async (res) => {
+        const body = (await res.json().catch(() => ({}))) as {
+          coords?: LocationCoords | null;
+          formattedAddress?: string | null;
+          error?: string;
+          status?: string;
+        };
+        if (cancelled) return;
+        if (res.status === 429 || body.status === "RESOURCE_EXHAUSTED") {
+          window.dispatchEvent(new CustomEvent("gmp-quota-exceeded"));
+        }
+        const safe = sanitizeLocationCoords(body.coords);
+        if (!res.ok || !safe) {
+          setErrorMsg(
+            body.error || "Koordinat lokasi belum ditemukan oleh Google Maps.",
+          );
+          return;
+        }
+        setCoords(safe);
+        if (body.formattedAddress) {
+          setResolvedAddress(body.formattedAddress);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setErrorMsg("Koneksi ke layanan Google Maps terputus.");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [address]);
+
+  if (loading) {
+    return (
+      <div className="mt-2.5 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-xs text-slate-600">
+        <Loader2 className="h-3.5 w-3.5 animate-spin text-[#008AC4]" />
+        <span>Mencari koordinat lokasi di Google Maps...</span>
+      </div>
+    );
+  }
+
+  if (!coords) {
+    const fallbackSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      address,
+    )}`;
+    return (
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-[11px] text-amber-900">
+        <span>{errorMsg || "Pin peta tidak tersedia untuk alamat ini."}</span>
+        <a
+          href={fallbackSearchUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-bold text-[#0077AA] underline hover:text-slate-950"
+        >
+          Cari di Google Maps
+        </a>
+      </div>
+    );
+  }
+
+  return (
+    <GoogleMapsLocationPreview
+      coords={coords}
+      address={resolvedAddress}
+      label={label}
+    />
+  );
+}
+
 

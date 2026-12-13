@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { APP_CONFIG } from "../../appConfig.js";
 import { hashSecret, type SessionRecord, type StoredUser } from "../../server/crypto.js";
+import { isReadOnlyOnlineMode } from "../../server/runtimeMode.js";
 import type {
   ActivityLogEntry,
   BookingOrder,
@@ -414,6 +415,9 @@ export function saveDatabaseJsonSync(
   state: DatabaseJsonState,
   dbPath: string = DATABASE_JSON_PATH,
 ): void {
+  if (isReadOnlyOnlineMode()) {
+    return;
+  }
   const dir = path.dirname(dbPath);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
@@ -425,6 +429,9 @@ export function saveDatabase(
   state: DatabaseJsonState,
   dbPath: string = DATABASE_JSON_PATH,
 ): void {
+  if (isReadOnlyOnlineMode()) {
+    return;
+  }
   saveDatabaseJsonSync(state, dbPath);
 }
 
@@ -455,6 +462,8 @@ export function loadDatabaseJsonSync(
   }
 
   const seeded = createInitialDatabaseSeed();
-  saveDatabaseJsonSync(seeded, dbPath);
-  return { state: seeded, initializedFromSeed: true };
+  if (!isReadOnlyOnlineMode()) {
+    saveDatabaseJsonSync(seeded, dbPath);
+  }
+  return { state: seeded, initializedFromSeed: !isReadOnlyOnlineMode() };
 }

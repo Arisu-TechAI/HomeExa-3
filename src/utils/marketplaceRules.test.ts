@@ -12,6 +12,7 @@ import {
   formatCoordinatesLabel,
   formatRemainingCooldown,
   isSafeAvatarUrl,
+  parseForwardGeocodePayload,
   parseReverseGeocodePayload,
   sanitizeDocumentPreview,
   sanitizeImageDataUrl,
@@ -391,5 +392,46 @@ test("sanitizeImageDataUrl validates safe image data URLs and enforces bounds", 
   assert.equal(sanitizeImageDataUrl("javascript:alert(1)"), undefined);
   assert.equal(sanitizeImageDataUrl("data:image/png;base64,AAAA", 12), undefined);
 });
+
+test("parseForwardGeocodePayload safely extracts coordinates and formatted address from v4 or v3", () => {
+  assert.deepEqual(parseForwardGeocodePayload(null), {
+    formattedAddress: null,
+    placeId: null,
+    coords: null,
+  });
+  assert.deepEqual(
+    parseForwardGeocodePayload({
+      results: [
+        {
+          formattedAddress: "SCBD Lot 28, Jakarta Selatan",
+          placeId: "ChIJ_SCBD",
+          location: { latitude: -6.2255, longitude: 106.8091 },
+        },
+      ],
+    }),
+    {
+      formattedAddress: "SCBD Lot 28, Jakarta Selatan",
+      placeId: "ChIJ_SCBD",
+      coords: { lat: -6.2255, lng: 106.8091 },
+    },
+  );
+  assert.deepEqual(
+    parseForwardGeocodePayload({
+      results: [
+        {
+          formatted_address: "Jl. Jenderal Sudirman No. 1, Jakarta",
+          place_id: "ChIJ_V3",
+          geometry: { location: { lat: -6.2088, lng: 106.8219 } },
+        },
+      ],
+    }),
+    {
+      formattedAddress: "Jl. Jenderal Sudirman No. 1, Jakarta",
+      placeId: "ChIJ_V3",
+      coords: { lat: -6.2088, lng: 106.8219 },
+    },
+  );
+});
+
 
 
